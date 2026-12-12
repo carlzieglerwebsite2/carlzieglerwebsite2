@@ -310,7 +310,7 @@
      wake();
    }
    function resetTilt(){yaw=pitch=dx=dy=0;drag=null;}
-   function waypoint(s,star,initial=false,returning=false){
+   function waypoint(s,star,initial=false,returning=false,homeward=false){
      if(failed)return;
      if(s<0)s=7;if(s>7)s=0;
      if(!initial){stopMerge();if(!quiet())sound.slew();}
@@ -352,12 +352,16 @@
      if(s===7)selectMilestone(0);
      startStudy();
      let oldX=cx,oldY=cy;
-     defineStop(s);layout();
+     defineStop(s);
+     focusHome=homeward;
+     if(homeward)yaw=homeYaw;
+     layout();
      const flying=!initial&&!quiet();
      if(flying){
        const start=camera.position.clone();
        const normal=new V(0,1,0).applyQuaternion(camera.quaternion).multiplyScalar(before===s?8:13);
-       slew={t:0,start,rotation:camera.quaternion.clone(),x:oldX,y:oldY,
+       const destination=homeward?target.orientation.clone().multiply(homeTurn):target.orientation;
+       slew={t:0,start,destination,rotation:camera.quaternion.clone(),x:oldX,y:oldY,
           tilt:normal,from:art,fov};
      }else{slew=null;art=0;cx=target.x;cy=target.y;}
      flight.classList.toggle('slewing',flying);
@@ -371,7 +375,7 @@
    }
    function reset(){
      introDone=true;openingSweep=openingDolly=0;
-     resetTilt();slew=null;
+     resetTilt();slew=null;focusHome=false;
      if(step===1&&solved)orbitTime=0;
      groups.forEach((g,i)=>g.visible=i===step);
      flight.classList.remove('slewing');art=0;
@@ -416,10 +420,46 @@
      proj.copy(pos).project(camera);
      return {x:(proj.x+1)*W*.5,y:(1-proj.y)*H*.5,visible:proj.z>=-1&&proj.z<=1};
    }
+   // An unofficial asterism at a fixed direction in the celestial sphere.
+   // Project it with the same camera as the sky, outside the SOAR target list.
+   const homeStars=$('home-stars'),patch=$('home-patch');
+   const homeYaw=-.76,homeTurn=new Q().setFromAxisAngle(new V(0,1,0),homeYaw);
+   const homeRay=new V(0,0,-500).applyQuaternion(homeTurn).applyQuaternion(sky.basis(sky.origin.dir));
+   const homePoint=new V();
+   let focusHome=false;
+   function placeHome(){
+     if(step||slew){homeStars.hidden=true;return;}
+     const p=project(homePoint.copy(camera.position).add(homeRay));
+     const x=p.x-W*cx,y=p.y-H*cy;
+     // Keep the drawing clear of the name, navigation and dock on narrow screens.
+     const size=clamp(unitPixels*3,94,290);
+     const near=p.visible && Math.abs(x)<Math.min(W*.17,size*.83)
+       && Math.abs(y)<Math.min(H*.14,size*.62);
+     homeStars.hidden=!near;
+     if(!near)return;
+     homeStars.style.width=size+'px';
+     homeStars.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) translate(-50%,-50%)';
+     homeStars.classList.toggle('traced',!drag && Math.abs(dx)+Math.abs(dy)<.012);
+     if(focusHome){
+       focusHome=false;
+       homeStars.focus({preventScroll:true});
+       announce('Five stars form a little house. Open Home to see who lives there.');
+     }
+   }
+   book.flyHome=()=>waypoint(0,null,false,false,true);
+   patch.disabled=false;
+   patch.addEventListener('click',book.flyHome,events);
+   controls.signal.addEventListener('abort',()=>{patch.disabled=true;});
+   homeStars.addEventListener('click',()=>{
+     dx=dy=0;
+     homeStars.focus({preventScroll:true});
+     book.family(homeStars);
+   },events);
    function locate(){
+     placeHome();
      const s=hit||(step===0?activeStar:null);
      const a=$('aim'),note=$('scribble');
-     if(!s||slew||drag){a.hidden=note.hidden=true;return;}
+     if(!s||slew||drag||(!homeStars.hidden&&!hit)){a.hidden=note.hidden=true;return;}
      const p=project(s.point);
      if(!p.visible||p.y<35||p.y>H-40||p.x<0||p.x>W){a.hidden=note.hidden=true;return;}
      a.hidden=false;
@@ -492,7 +532,7 @@
        const t=slew.t,k=ease(t);
        warp=Math.sin(pi*t)**2;
        camera.position.lerpVectors(slew.start,target.position,k).addScaledVector(slew.tilt,warp);
-       camera.quaternion.copy(slew.rotation).slerp(target.orientation,k);
+       camera.quaternion.copy(slew.rotation).slerp(slew.destination,k);
        common.drift.value.set(.16*Math.sin(pi*k),-.38*Math.cos(pi*k));
        fov=mix(slew.fov,46,k)+16*warp;cx=mix(slew.x,target.x,k);cy=mix(slew.y,target.y,k);
        art=mix(slew.from,0,k);

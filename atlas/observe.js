@@ -263,6 +263,7 @@
    <p>Even the brightest dot could be hiding a neighbor. A single TESS pixel spans 21″, enough room for plenty of stars. We used very short exposures to see past the blur of Earth’s atmosphere.</p>
    <p>In the full survey, 689 targets had neighbors. The first few stops in the tour deliberately include more pairs. One point means we didn’t resolve a neighbor. The Gaia counts compare similar separations in the SOAR TESS sample.</p>
    <small>South celestial pole at center · right ascension in hours · declination circles every 30°. Dot sizes and colors are decorative. <a href="soar-tess/index.html">Survey &amp; methods →</a></small>
+   <p>For one unofficial constellation, try typing <b>home</b> in Find a star.</p>
    <button class="sheet-action" id="go">Try it →</button>`,e.currentTarget);
  pages.addEventListener('click',e=>{
    if(e.target.closest('a[href^="#"]')){
@@ -278,12 +279,18 @@
    if(b.id==='surprise'){close();select(stars[Math.floor(Math.random()*stars.length)]);}
    if(b.dataset.tic){close();select(stars.find(s=>s.tic===Number(b.dataset.tic)));}
    if(b.id==='save')postcard();
+   if(b.id==='find-home'){close();book.flyHome();}
  });
  $('choose').onclick=e=>{
    show('Find a star',`<label for="search">Enter a TOI or TIC number</label><input type="search" id="search" placeholder="e.g. 131 or TIC 235037761" autocomplete="off"><button class="sheet-action" id="surprise">Pick a random star ↝</button><small id="found" role="status"></small><div id="matches"></div>`,e.currentTarget);
    const input=$('search');
    function find(){
      const text=input.value.trim().toUpperCase().replace(/[ -]/g,'').replace(/\.\d+$/,'');
+     if(text==='HOME'){
+       $('found').textContent='One unofficial constellation';
+       $('matches').innerHTML='<button class="record" id="find-home">Five stars<span>Fly home →</span></button>';
+       return;
+     }
      const num=text.replace(/^TOI|^TIC/,'');
      const results=text?stars.filter(s=>s.toi&&!text.startsWith('TIC')&&String(s.toi).startsWith(num)||!text.startsWith('TOI')&&String(s.tic).startsWith(num))
        .sort((a,b)=>Number(b.tic==num||b.toi==num)-Number(a.tic==num||a.toi==num)):tour.map(byTOI);
@@ -337,17 +344,42 @@
    pick(){ $('choose').click(); }, log(){ $('log').click(); },
    evidence(s){ current=s;$('evidence').click(); },
    record(s){ journal.set(s.tic,s); $('count').textContent=journal.size; },
+   family(from){
+     show('My favorite stellar system',`
+       <div class="family-note">
+        <img src="images/home.webp" width="2048" height="1153" alt="My wife, our three kids, and me in the mountains with snowy peaks behind us.">
+        <p>Five bodies. A complicated dynamical history. Remarkably stable despite the occasional chaotic interaction.</p>
+        <p class="signature">One star for each of us.</p>
+        <div class="links"><a href="#crew">Meet my crew ↓</a><button id="go" class="sheet-action">Back to the sky</button></div>
+       </div>`,from);
+   },
    guide(){
      show('A night at SOAR', `
        <p>Every selectable survey star is one of the 2,982 targets we imaged in Chile. Drag to look around or use Find a star to visit a TOI or TIC by number. Scroll whenever you want to see my portfolio.</p>
        <p><b>← / →</b> change stations. <b>R</b> resets the view. <b>Esc</b> closes this panel. Open the ••• menu to pause motion or see your log. Turn on sound for telescope cues.</p>
        <p>Sky directions are measured. Depth, stellar colors, dust and orbital motion are illustrative. A point of light can still hide a closer neighbor. A resolved source needn’t be bound to the target.</p>
        <p>At the first station, make a prediction and see what we found. The guided stops favor stars with real autocorrelation panels. Your observing log lasts until you reload.</p>
+       <p>One little pattern is just for fun. From the opening view, drag the sky left and look for five stars. Or try typing <b>home</b> in Find a star.</p>
        <button class="sheet-action" id="go">Back to the sky</button>`,null);
    },
    restore(){
      this.active=false;$('drawer').close();$('telescope').append($('sheet'));$('sheet').hidden=true;
      select(current,false);
+     // Keep the family shortcut available on devices without WebGL.
+     const home=$('home-stars'),patch=$('home-patch');
+     home.removeAttribute('aria-haspopup');
+     home.onclick=()=>book.family($('choose'));
+     book.flyHome=()=>{
+       show('Five stars, one clue','<p>One constellation you won’t find in the SOAR catalog. Can you see what it is?</p>',$('choose'));
+       pages.append(home);
+       home.hidden=false;
+       home.removeAttribute('style');
+       home.classList.add('traced');
+       home.focus({preventScroll:true});
+       $('sheet').scrollIntoView({block:'center'});
+     };
+     patch.disabled=false;
+     patch.onclick=book.flyHome;
    }
  };
  $('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').close();};

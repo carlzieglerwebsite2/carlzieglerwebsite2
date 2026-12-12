@@ -4,10 +4,25 @@ Carl Ziegler | carlziegler.space
 Preview and upload
 ------------------
 Extract the archive before opening index.html in a modern browser. For GitHub
-Pages, upload the extracted files and folders together at the root of the
-branch that serves the site. Keep CNAME and index.html at that same level.
+Pages, place the extracted files and folders at the root of the branch
+that serves the site. For browser uploads, drag the images folder first,
+then upload the remaining files and folders in a second batch. Keep CNAME and index.html at that same level.
 No build, package manager or server configuration is needed. The plotting
 script under exoplanets/ is an optional tool, separate from the website.
+
+Observing notebook
+------------------
+The four entries live in index.html under #notebook, between outreach and
+the family section. They display in sequence without JavaScript. With scripts
+enabled, use Next note, the tabs or the arrow, Home and End keys.
+Link directly to the fourth entry with /#questions. The second entry shows
+the team balancing the telescope at Deep Sky West.
+The last entry uses the Milky Way panorama from the observing console.
+
+Page not found
+--------------
+Keep 404.html alongside index.html. It selects the site root for
+nested missing URLs and the current folder for local file previews.
 
 Gaia DR4 preprint
 ------------------
@@ -29,6 +44,15 @@ labeled strip to reach later stops. The tools menu holds Pause and Reset. R rese
 search, evidence or log. The name at the top returns to the opening sky.
 Use the card chevron to reveal more sky, including on phones. A visitor can
 always scroll to the dossier or use the CV link without playing.
+
+Family constellation
+--------------------
+From the opening view, slowly drag the sky left to reveal five stars. Select
+the house or its Home label. The patch beside Mission Control also leads
+there, as does entering home in Find a star and pressing Enter. The latter
+two shortcuts work in the 2D fallback as well. These five illustrated stars
+are separate from the SOAR catalog and do not affect the observing log.
+Home reveals images/home.webp. Off duty uses images/away-mission.webp.
 
 Audio stays off until the visitor requests sound or an audible merger. A silent
 merger is available. The red light control changes the palette. The pause control

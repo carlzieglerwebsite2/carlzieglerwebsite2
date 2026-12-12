@@ -41,3 +41,71 @@ const GAIA_ARXIV_URL = document.querySelector('meta[name="gaia-arxiv"]').content
  },{rootMargin:'0px 0px -6% 0px'});
  document.querySelectorAll('main .eyebrow,main .publication-year').forEach(el=>reveal.observe(el));
 })();
+
+// Progressively enhance the independent stories into a keyboard-accessible notebook.
+(() => {
+ const list=document.querySelector('#notebook .note-tabs');
+ const tabs=[...list.querySelectorAll('[role="tab"]')];
+ const pages=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ function select(index) {
+   tabs.forEach((tab,i)=>{
+     tab.setAttribute('aria-selected',String(i===index));
+     tab.tabIndex=i===index?0:-1;
+     pages[i].hidden=i!==index;
+   });
+ }
+ function openEntry(index) {
+   select(index);
+   if(/^https?:$/.test(location.protocol)){
+     history.replaceState(history.state,'','#'+pages[index].id);
+   }
+ }
+ tabs.forEach((tab,i)=>{
+   pages[i].setAttribute('role','tabpanel');
+   pages[i].setAttribute('aria-labelledby',tab.id);
+   pages[i].tabIndex=0;
+   const nextIndex=(i+1)%pages.length;
+   const nextButton=document.createElement('button');
+   nextButton.type='button';
+   nextButton.className='next-note';
+   const title=document.createElement('span');
+   title.textContent=pages[nextIndex].querySelector('h3').textContent;
+   nextButton.append('Next note',title);
+   nextButton.setAttribute('aria-controls',pages[nextIndex].id);
+   nextButton.addEventListener('click',()=>{
+     openEntry(nextIndex);
+     tabs[nextIndex].focus({preventScroll:true});
+     list.closest('section').scrollIntoView({block:'start',behavior:'instant'});
+   });
+   pages[i].append(nextButton);
+   tab.addEventListener('click',()=>openEntry(i));
+   tab.addEventListener('keydown',e=>{
+     if(e.altKey||e.ctrlKey||e.metaKey)return;
+     let next;
+     switch(e.key){
+       case 'ArrowLeft':next=(i+tabs.length-1)%tabs.length;break;
+       case 'ArrowRight':next=(i+1)%tabs.length;break;
+       case 'Home':next=0;break;
+       case 'End':next=tabs.length-1;break;
+       default:return;
+     }
+     e.preventDefault();
+     openEntry(next);
+     tabs[next].focus();
+   });
+ });
+ // A shared link to a story should reveal it before the browser scrolls.
+ function fromHash() {
+   const hash=location.hash.slice(1);
+   const index=pages.findIndex(page=>page.id===hash);
+   if(index>=0 || hash==='notebook')select(Math.max(index,0));
+   return index;
+ }
+ select(0);
+ list.hidden=false;
+ fromHash();
+ window.addEventListener('hashchange',()=>{
+   const index=fromHash();
+   if(index>=0)pages[index].scrollIntoView({block:'start'});
+ });
+})();

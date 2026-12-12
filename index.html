@@ -115,7 +115,7 @@
 <nav id="nav" aria-label="Main">
 <a href="#research">Research</a><a href="#adaptive">Telescope</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a>
 <details class="more"><summary>More</summary><div>
-<a href="#about">About me</a><a href="#gravitas">Gravitas</a><a href="#scope" data-open-scope>Take the telescope</a><a href="#ai-science">Machine learning</a><a href="labs/index.html">Observing labs</a><a href="labs/index.html#exoplanet-explorer">Exoplanet explorer</a><a href="#outreach">Outreach</a><a href="#crew">My crew</a><a href="CV_condensed.pdf">One-page CV ↗</a></div></details>
+<a href="#about">About me</a><a href="#gravitas">Gravitas</a><a href="#scope" data-open-scope>Take the telescope</a><a href="#ai-science">Machine learning</a><a href="labs/index.html">Observing labs</a><a href="labs/index.html#exoplanet-explorer">Exoplanet explorer</a><a href="#outreach">Outreach</a><a href="#notebook">Observing notebook</a><a href="#crew">Off duty</a><a href="CV_condensed.pdf">One-page CV ↗</a></div></details>
 <a href="#contact">Contact</a>
 <a href="#flight" class="sky-return">↑ 3D Sky</a></nav><div class="systems">
    <button id="night" title="Red-Light Mode" aria-label="Red-Light Mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 13A9 9 0 1 1 11 3.2 7 7 0 0 0 20.8 13ZM17 2v6m-3-3h6"/></svg><span>Red light</span></button>
@@ -133,6 +133,25 @@
   <p class="lead">I look for hidden suns around distant planets. Explore the 2,982 stars we imaged in Chile.</p>
   <div class="actions"><button class="gold" data-stop="1">Start the tour <span aria-hidden="true">→</span></button><a class="quiet" href="#dossier">View my work ↓</a></div>
  </div>
+ <button id="home-stars" hidden aria-label="Home, a hidden constellation of five stars. Open the family photo." aria-haspopup="dialog">
+  <svg viewBox="0 0 240 186" aria-hidden="true">
+   <defs>
+    <radialGradient id="house-halo"><stop stop-color="currentColor"/><stop offset=".22" stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <g id="house-star">
+     <circle r="20" fill="url(#house-halo)"/>
+     <path d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14" fill="currentColor"/>
+     <circle r="3.3" fill="var(--text)"/>
+    </g>
+   </defs>
+   <path class="roofline" d="M52 167 Q48 132 44 88 Q76 58 107 21 Q148 44 194 69 Q199 105 202 149 Q121 156 52 167" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" pathLength="1"/>
+   <use href="#house-star" x="52" y="167"/>
+   <use href="#house-star" x="44" y="88"/>
+   <use href="#house-star" x="107" y="21"/>
+   <use href="#house-star" x="194" y="69"/>
+   <use href="#house-star" x="202" y="149"/>
+  </svg>
+  <span>Home ↗</span>
+ </button>
  <div class="sky-labels" aria-hidden="true">
    <div class="cursor-target" id="aim">
     <svg viewBox="-100 -100 200 200" fill="none">
@@ -249,7 +268,7 @@
 <p class="eyebrow">Exoplanet astronomer</p>
 <h1 id="name">Carl Ziegler</h1>
 <p class="lead">I study how planets fare with two suns. Pick any of the 2,982 stars we observed with SOAR to see what’s hiding in its light.</p>
-<a class="identity" href="#about"><img src="images/IMG_0627.webp" width="74" height="74" alt="Carl at the observatory"><span><strong>Associate Professor &amp; Observatory Director</strong><br>Stephen F. Austin State University</span></a>
+<a class="identity" href="#about"><img src="images/IMG_0627.webp" width="900" height="1125" alt="Carl at the observatory"><span><strong>Associate Professor &amp; Observatory Director</strong><br>Stephen F. Austin State University</span></a>
 <div class="actions"><a href="#research" class="gold">Explore my research <span>↓</span></a><a class="quiet" href="CV_condensed.pdf">One-page CV ↗</a></div>
 </div>
 <section id="telescope" class="eyepiece" aria-label="One star or two? Explore the SOAR TESS Survey">
@@ -280,14 +299,14 @@
 <a href="#gravitas"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="15"/><path d="M15 21C-5 36-5 50 30 33 62 18 57 5 40 17M41 4v8m-4-4h8"/><circle cx="11" cy="41" r="3" fill="currentColor"/></svg>
 <span><b>Gravitas</b>Open-source astrophysics lab</span></a></div></div>
 <section class="chapter wrap bio" id="about">
- <figure class="snapshot"><img src="images/IMG_0650.webp" alt="Carl Ziegler grinning beside a telescope at sunset" width="1440" height="1080" loading="lazy"><figcaption>A good night at work.</figcaption></figure>
+ <figure class="snapshot"><img src="images/IMG_0650.webp" alt="Carl Ziegler grinning beside a telescope at sunset" width="1200" height="900" loading="lazy"><figcaption>A good night at work.</figcaption></figure>
  <div>
   <p class="eyebrow">About me</p>
-  <h2>My kind of office hours.</h2><p class="byline">Associate Professor of Astronomy &amp; Observatory Director<br>Stephen F. Austin State University</p>
-  <p>Give me a picture of a star and I’ll probably ask if there are two. If a planet passes in front of one, light from the other can fool us about how big that planet is. That’s why I build instruments and lead observing campaigns.</p>
+  <h2>Why double stars?</h2><p class="byline">Associate Professor of Astronomy &amp; Observatory Director<br>Stephen F. Austin State University</p>
+  <p>Give me a picture of a star and I’ll probably ask if there are two. If a planet crosses one star, light from the other can make the planet look smaller than it is. I build instruments and lead surveys to find those hidden stars and study how they affect the planets that form around them.</p>
   <p>I grew up in Hannibal, Missouri, studied physics and mathematics at William Jewell College and Southern Illinois University, and earned my Ph.D. at UNC Chapel Hill. After a Dunlap Fellowship at the University of Toronto, I joined SFA in 2020.</p>
-  <p>I also run the SFA Observatory, teach astronomy, and build <a href="#gravitas">Gravitas</a>, a simulator where my students can crash black holes together before breakfast.</p>
-  <div class="links"><a href="https://facultyshowcase.sfasu.edu/en/persons/carl-ziegler/">SFA profile ↗</a><a href="carlziegler_thesis_small.pdf">Ph.D. thesis ↗</a><a href="#crew">Meet my crew ↓</a></div>
+  <p>At SFA I run the observatory and teach astronomy. I built <a href="#gravitas">Gravitas</a> so my students could experiment with things we can’t change at the telescope, like the mass of a star.</p>
+  <div class="links"><a href="https://facultyshowcase.sfasu.edu/en/persons/carl-ziegler/">SFA profile ↗</a><a href="carlziegler_thesis_small.pdf">Ph.D. thesis ↗</a><a href="#notebook">Observing notebook ↓</a><a href="#crew">Life off duty ↓</a></div>
  </div>
 </section>
 <section id="adaptive" class="chapter wrap" aria-labelledby="ao-title">
@@ -351,13 +370,13 @@
 <small>Our Gaia DR4 fit for primary stars with G ≈ 6 to 16.</small>
 </figure></div>
 <div class="trio">
-<article><img loading="lazy" src="images/roboao-kepler-mosaic.webp" alt="A grid of Kepler stars imaged with adaptive optics"><h3>Robo-AO Kepler</h3><p>I led the analysis of images of all 3,857 Kepler planet-candidate systems. The survey helped revise hundreds of planet radii and validate over 1,500 Kepler and K2 planets.</p>
+<article><img loading="lazy" src="images/roboao-kepler-mosaic.webp" width="1152" height="648" alt="A grid of Kepler stars imaged with adaptive optics"><h3>Robo-AO Kepler</h3><p>I led the analysis of images of all 3,857 Kepler planet-candidate systems. The survey helped revise hundreds of planet radii and validate over 1,500 Kepler and K2 planets.</p>
  <div class="links"><a href="roboao-kepler/index.html">Follow the laser →</a><button class="station-return" data-stop="3">Explore in 3D ↑</button></div></article>
 <article><div class="testbed-photo"><img width="1072" height="655" loading="lazy" src="images/robosoar_testbed_logo.webp" alt="The labeled optics on my Robo-SOAR testbed"></div><h3>Robo-SOAR</h3><p>I designed and built a testbed for a low-cost adaptive optics system. A reflective wavefront sensor measures how the atmosphere distorts the light from a guide star.</p>
  <div class="links"><a href="https://ui.adsabs.harvard.edu/abs/2016SPIE.9909E..3ZZ/abstract">See the optical design ↗</a></div></article>
-<article id="single-transits"><img loading="lazy" src="onehitwonders/images/settingup.jpg" alt="Installing the telescope at Deep Sky West"><h3>One Hit Wonders</h3><p>TESS sometimes catches a planet crossing its star just once. My collaborators and I use robotic telescopes to catch it again and work out the length of its year.</p>
+<article id="single-transits"><img loading="lazy" src="images/installation.webp" width="1209" height="907" alt="Installing the telescope at Deep Sky West"><h3>One Hit Wonders</h3><p>TESS sometimes catches a planet crossing its star just once. My collaborators and I use robotic telescopes to catch it again and work out the length of its year.</p>
  <div class="links"><a href="onehitwonders/index.html">Track the next transit →</a><button class="station-return" data-stop="4">Explore in 3D ↑</button></div></article></div>
-<div class="duo machine" id="ai-science"><div><p class="eyebrow">Machine learning &amp; statistics</p><h3>What did the model miss?</h3><p>The nicest thing about having 4,300 known companions is that I can count the ones a catalog missed. I use independent observations to test how well our models describe real stars, including stars we find hard to see.</p><div class="links"><button class="station-return" data-stop="5">Explore in 3D ↑</button></div></div>
+<div class="duo machine" id="ai-science"><div><p class="eyebrow">Machine learning &amp; statistics</p><h3>What did the model miss?</h3><p>A catalog can tell us which stars it detected. To find out which ones it missed, we need a second way to see them. For Gaia, we used high-resolution images of 4,300 known companions to measure how often a faint star disappears into the light of a brighter neighbor.</p><div class="links"><button class="station-return" data-stop="5">Explore in 3D ↑</button></div></div>
 <div><p>In our work on young planets, the hard part is often telling a planet from a restless star.</p><ul>
 <li><a href="https://ui.adsabs.harvard.edu/abs/2024AJ....168...41T/abstract">TOI-1224 ↗</a> · Our team used the <em>stella</em> neural network to flag stellar flares.</li>
 <li><a href="https://ui.adsabs.harvard.edu/abs/2020AJ....160...33R/abstract">HIP 67522 b ↗</a> · We modeled stellar variability and transits together with a Gaussian process.</li>
@@ -413,7 +432,8 @@
   <div><p class="eyebrow">Teaching &amp; mentoring</p>
    <h2>The students take the controls</h2>
    <p>In Observational Astronomy, students propose an observation, take the telescope controls, calibrate their own data, and defend a result. Sometimes that last step is admitting the data can’t answer the original question.</p>
-   <p>I’ve mentored <strong>28 undergraduate researchers</strong> since 2020. Their projects range from predicting TESS transits to reproducing the JWST transmission spectrum of WASP-39 b.</p>
+   <p>I’ve mentored <strong>28 undergraduate researchers</strong> since 2020. They’ve measured the dip in starlight as a planet passes in front of its star, found asteroids in TESS images, discovered double stars, and used JWST data to study the atmosphere of WASP-39 b.</p>
+   <p>Some students keep coming back after they’ve earned all the research credit they need. They want to see how the next observation turns out. I know the feeling.</p>
    <div class="links"><button class="station-return" data-stop="7">Explore in 3D ↑</button></div>
   </div>
   <div class="scores"><p class="tag">Student evaluations · SFA</p><p class="big">4.59 <span>/ 5</span></p><p>33 sections, 2020–2026 · <span>4.85 / 5 in 2025</span></p><div aria-label="Annual teaching evaluation averages for 2020 through 2025: 4.42 in 2020, 4.68 in 2021, 4.63 in 2022, 4.55 in 2023, 4.72 in 2024, and 4.85 in 2025." class="score-chart" role="img">
@@ -427,42 +447,31 @@
  </div>
 
 <div class="paths"><h3>Where they went next</h3><p>Two former students became flight controllers supporting NASA missions. Others went on to summer research at the University of Hawaiʻi and the University of Chicago, graduate work at UT Austin and UT Dallas, and engineering at Samsung Austin Semiconductor.</p></div>
- <details class="fold"><summary>Courses <span>From introductory astronomy to senior practicum</span></summary><div class="pairs"><article class="course-card">
-<span class="course-level">Foundational science</span>
-<h3>Introductory Astronomy</h3>
-<p>
-              Redesigned online and face-to-face learning around a clear orientation, short concept videos, low-stakes checks, targeted mathematics practice, growth-mindset messaging, and proactive individual outreach. Gravitas and guided inquiry activities let students test orbital, energy, black-hole, and transit models directly.
-            </p>
-</article>
-<article class="course-card">
-<span class="course-level">Authentic research</span>
-<h3>Observational Astronomy</h3>
-<p>
-              Rebuilt as a semester-long capability assessment. Students formulate a question, write an observing proposal, collect telescope data, calibrate and analyze observations, evaluate uncertainty, and communicate results in a professional scientific format.
-            </p>
-</article>
-<article class="course-card">
-<span class="course-level">Advanced curriculum</span>
-<h3>Astrophysics II</h3>
-<p>
-              Developed a complete upper-level course with original lecture notes, problem sets, examinations, and worked solutions. The course connects stellar structure and evolution, galaxies, cosmology, and compact objects to quantitative modeling and contemporary research.
-            </p>
-</article>
-<article class="course-card">
-<span class="course-level">Professional formation</span>
-<h3>Senior Practicum and Research Mentoring</h3>
-<p>
-              Coach students through CVs, personal statements, graduate-school preparation, research presentations, and interviews. Twenty-eight student researchers since 2020 have contributed to photometry, Python analysis, telescope observations, educational software, posters, talks, and peer-reviewed work.
-            </p>
-</article></div></details>
- <details class="fold"><summary>How I revise my teaching</summary><ul class="innovation-list">
-<li><strong>Evidence-driven revision</strong>Use student work, platform analytics, evaluations, and qualitative feedback to identify misconceptions and refine instruction.</li>
-<li><strong>Inclusive course entry</strong>Added orientation modules, welcome videos, netiquette guidance, resource banks, and structured support for students entering with uneven preparation.</li>
-<li><strong>Active and authentic assessment</strong>Expanded prediction, observation, coding, writing, peer discussion, and open-ended analysis instead of relying only on recall-based exams.</li>
-<li><strong>ACUE-informed practice</strong>Completed four ACUE courses and incorporated transparent expectations, low-stakes practice, formative feedback, and stronger student-to-instructor connection.</li>
-<li><strong>Original learning tools</strong>Built Gravitas and new laboratory materials so students can manipulate systems, inspect evidence, and connect abstract equations to observable consequences.</li>
-<li><strong>Pre-college curriculum</strong>Created extended radiation and electromagnetism units for SFA STEM Academy students, including activities, worksheets, guided notes, and instructor resources.</li>
-</ul></details>
+ <details class="fold">
+  <summary>Courses <span>From introductory astronomy to senior practicum</span></summary>
+  <div class="pairs">
+   <article class="course-card">
+    <h3>Introductory Astronomy</h3>
+    <p>What happens to a planet’s orbit if you double the mass of its star? I ask students to make a prediction, try it in Gravitas, and explain what they see. We also use the simulator to see how a planet’s size affects the dip in starlight during a transit.</p>
+   </article>
+   <article class="course-card">
+    <h3>Observational Astronomy</h3>
+    <p>I ask each student to choose a question we can investigate with the telescopes at SFA. Before we spend a night observing, they have to figure out what to measure and how precise that measurement needs to be. We come back to their original proposal when we have the data.</p>
+   </article>
+   <article class="course-card">
+    <h3>Astrophysics II</h3>
+    <p>We work through how stars support their own weight and what happens when they run out of fuel. I like to carry that question over to white dwarfs and neutron stars. What keeps something that dense from collapsing? We also study galaxies and the expansion of the universe.</p>
+   </article>
+   <article class="course-card">
+    <h3>Senior Practicum</h3>
+    <p>I work with seniors on research talks, CVs, and graduate school applications. We practice interviews, including how to explain a project they’ve spent months on to someone hearing about it for the first time.</p>
+   </article>
+  </div>
+ </details>
+ <details class="fold">
+  <summary>How I revise my teaching</summary>
+  <p>When several students get stuck on the same problem, I look through their work to see where things went wrong. A student can have a good feel for what an orbit should look like and still get lost in the algebra. That’s one reason I’ve added short math exercises to introductory astronomy, right where we need them.</p>
+ </details>
 </section>
 <section id="gravitas" class="band"><div class="wrap chapter">
 <div class="duo feature">
@@ -482,34 +491,121 @@
   <figure class="photo"><img src="images/sfa_obs.jpg" width="1080" height="1440" alt="The SFA observatory under a starry sky" loading="lazy"><figcaption>SFA Observatory · Nacogdoches, Texas</figcaption></figure>
   <div><p class="eyebrow">Observatory &amp; outreach</p>
    <h2>East Texas after dark</h2>
-   <p>On public nights, the students who learned to run our telescopes get to be the experts. We’ve welcomed an estimated <strong>2,000 visitors</strong> over about 30 nights since 2021, including local schools, Scouts, summer camps, and the Astronomical Society of East Texas.</p>
-   <p>Our 1.04, 0.46, and 0.41-meter telescopes also give students a chance to track asteroids, eclipsing binaries, and planets crossing distant stars.</p>
-   <a href="https://www.sfasu.edu/academics/colleges/sciences-math/physics-engineering-astronomy/facilities-research/observatory">Visit the SFA Observatory ↗</a>
+   <p>When a kid looks through a telescope for the first time, I like to watch their face as they look back up. Sometimes what surprises them most is that the planet looks just like the picture in a book.</p>
+   <p>I enjoy the questions as much as the observing. That helps on nights when we get a full house and a sky full of clouds.</p>
+   <p>I work with the <strong>Astronomical Society of East Texas (ASET)</strong> to host public star parties. At the SFA Observatory, my students and I have welcomed around <strong>2,000 visitors</strong> over about 30 public nights since 2021, including school groups, Scouts, and summer camps.</p>
+   <p>On research nights, students use our 1.04, 0.46, and 0.41-meter telescopes to track asteroids, eclipsing binaries, and planets crossing distant stars.</p>
+   <div class="links"><a href="https://www.asetexas.org/events">Find an ASET star party ↗</a><a href="https://www.sfasu.edu/academics/colleges/sciences-math/physics-engineering-astronomy/facilities-research/observatory">Visit the SFA Observatory ↗</a></div>
   </div>
  </div>
  <div class="eclipse">
-  <figure><img loading="lazy" src="images/eclipse1.webp" width="1200" height="675" alt="Crowd watching an eclipse on the SFA campus"></figure>
-  <figure><img loading="lazy" src="images/eclipse2.webp" width="1200" height="675" alt="Visitors looking through a solar telescope"></figure>
+  <figure><img loading="lazy" src="images/eclipse1.webp" width="1400" height="788" alt="Crowd watching an eclipse on the SFA campus"></figure>
+  <figure><img loading="lazy" src="images/solar-projection.webp" width="1152" height="1536" alt="A telescope projects an image of the Sun onto a round screen, with a small dark dot near the edge."></figure>
+  <figure><img loading="lazy" src="images/eclipse2.webp" width="1000" height="554" alt="Visitors looking through a solar telescope"></figure>
  </div>
- <p class="caption">Day shift, too. Over 200 visitors joined us for the 2023 annular eclipse. In 2024 we took students to see totality.</p>
+ <p class="caption">Over 200 visitors joined us for the 2023 annular eclipse. In 2024 we took students to see totality.</p>
+</section>
+<section id="notebook" class="wrap" aria-labelledby="notebook-title">
+ <header>
+  <h2 class="eyebrow" id="notebook-title">Observing notebook</h2>
+  <div class="note-tabs" role="tablist" aria-labelledby="notebook-title" hidden>
+   <button type="button" role="tab" id="note-first" aria-controls="first-night">First night</button>
+   <button type="button" role="tab" id="note-webcam" aria-controls="webcam">The webcam</button>
+   <button type="button" role="tab" id="note-plans" aria-controls="early-plans">At eight</button>
+   <button type="button" role="tab" id="note-questions" aria-controls="questions">Questions</button>
+  </div>
+ </header>
+ <div class="entry" id="first-night">
+  <div>
+   <h3>My first night on SOAR</h3>
+   <p>The first time I observed with SOAR, I was sitting at UNC in Chapel Hill. The telescope was in Chile, thousands of miles away. I remember watching the images come in and realizing that nobody else had seen them yet.</p>
+   <p>I’d spent years reading about what other astronomers had found. That night it finally sank in that I could do this too. If I had a question about a star and couldn’t look up the answer, I could go find out.</p>
+  </div>
+  <img src="images/observatory-night.webp" width="1152" height="1536" loading="lazy" decoding="async" alt="An observatory dome silhouetted against a clear, star-filled sky.">
+ </div>
+ <div class="entry" id="webcam">
+  <div>
+   <h3>An overnight observing run</h3>
+   <p>Our 20-inch telescope in New Mexico runs on its own overnight. One morning I woke up to a string of alerts I’d slept through. When I pulled up the webcam, the end of the telescope tube was resting on the floor.</p>
+   <p>For a minute I thought I’d ruined a telescope in my sleep. The travel limits had failed, but the telescope had been moving slowly and the motor protection worked. Someone on site helped get it running again, and we made fixing the limits our first priority.</p>
+   <p>I double-check those limits now, including what happens if the first safeguard fails.</p>
+  </div>
+  <img src="images/balancing.webp" width="907" height="1209" loading="lazy" decoding="async" alt="Balancing the One Hit Wonders telescope inside the observatory at Deep Sky West.">
+ </div>
+ <div class="entry" id="early-plans">
+  <div>
+   <h3>Other career plans</h3>
+   <p>When I was eight, I wanted to work at a zoo, preferably with the cheetahs. I also considered becoming a national park ranger or an ice cream tester. I figured an ice cream tester got to eat ice cream all day.</p>
+   <p>I grew up watching <em>Star Trek</em>, mostly <em>The Next Generation</em>, <em>Deep Space Nine</em>, and <em>Voyager</em>. I always wanted to see what the next planet would be like.</p>
+   <p>These days my students and I can sit down with data from the James Webb Space Telescope and work out what’s in the atmosphere of a planet around another star. I still find that remarkable.</p>
+  </div>
+  <img src="images/rocket.webp" width="1536" height="864" loading="lazy" decoding="async" alt="My family and me standing beneath a rocket on display.">
+ </div>
+ <div class="entry" id="questions">
+  <div>
+   <h3>What I keep wondering about</h3>
+   <p>I’ve always wondered whether we’re alone. If there’s life elsewhere, I’d love to know how close it is. Would we even have to leave the solar system to find it?</p>
+   <p>I wonder, too, whether people will ever live on another planet. Astronomers call a star a few light-years away a neighbor. I try to imagine what it would take to make that trip.</p>
+   <p>Lately I’ve been thinking about the sheer volume of data coming in from survey telescopes. There’s far more than we could ever look through by eye. What will we find as we get better at using AI to search it? I wonder how many discoveries are sitting on a hard drive somewhere, in observations we made years ago.</p>
+  </div>
+  <img src="atlas/milkyway.jpg" width="2048" height="1024" loading="lazy" decoding="async" alt="A panoramic map of the Milky Way, with dark dust lanes crossing the bright band of stars.">
+ </div>
 </section>
 <section id="crew" class="band">
  <div class="wrap chapter">
-  <p class="eyebrow">Off duty</p><h2>My astronaut crew</h2>
-<p>At home I report to three mission commanders. Astronomers would call this <a href="#soar" data-open-scope="soar" data-tic="52928939" id="crew-star">a triple system</a>.</p>  <div class="crew-grid">
+  <div class="away-mission">
+   <div>
+    <p class="eyebrow">Off duty</p>
+    <h2>Back on Earth</h2>
+    <p>I like hiking and camping with my wife and our three kids. When we’re up in the mountains, I can still see the appeal of being a park ranger.</p>
+    <p>Back in East Texas I play soccer. I grew up in Missouri, so come baseball season I’m still rooting for the St. Louis Cardinals.</p>
+   </div>
+   <figure>
+    <img src="images/away-mission.webp" alt="Hiking with my three kids beside a lake surrounded by pine trees." width="1536" height="865" loading="lazy" decoding="async">
+    <figcaption>Away mission to a Class M planet</figcaption>
+   </figure>
+  </div>
+  <h3 class="crew-heading">The crew</h3>
+  <p>My favorite <a href="#soar" data-open-scope="soar" data-tic="52928939" id="crew-star">triple system</a>.</p>
+  <div class="crew-grid">
 <figure class="crew-card">
-<img alt="Young child seated in a blue astronaut suit" height="2048" loading="lazy" src="images/astronaut_max.webp" width="1536"/>
-<figcaption><strong>Mission specialist</strong>Always ready for launch, usually before the checklist is finished.</figcaption>
+<img alt="Young child seated in a blue astronaut suit" height="1200" loading="lazy" src="images/astronaut_max.webp" width="900"/>
+<figcaption>Mission specialist</figcaption>
 </figure>
 <figure class="crew-card">
-<img alt="Smiling young child outdoors in a blue astronaut suit beside a globe" height="1642" loading="lazy" src="images/caroline_astronaut.webp" width="1356"/>
-<figcaption><strong>Planetary scientist</strong>Equipped for fieldwork, sample collection, and ambitious new worlds.</figcaption>
+<img alt="Smiling young child outdoors in a blue astronaut suit beside a globe" height="1090" loading="lazy" src="images/caroline_astronaut.webp" width="900"/>
+<figcaption>Planetary scientist</figcaption>
 </figure>
 <figure class="crew-card">
-<img alt="Young child standing in a blue astronaut suit" height="1528" loading="lazy" src="images/samantha_astronaut.webp" width="1134"/>
-<figcaption><strong>Flight director</strong>Confidently managing the mission, the crew, and the candy payload.</figcaption>
+<img alt="Young child standing in a blue astronaut suit" height="1213" loading="lazy" src="images/samantha_astronaut.webp" width="900"/>
+<figcaption>Flight director</figcaption>
 </figure>
 </div>
+  <section id="mission-control" aria-labelledby="mission-title">
+   <figure>
+    <img src="images/mission-control.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="My wife smiling at the flight console, with three tiny astronauts standing beside her monitors.">
+   </figure>
+   <div>
+    <h3 id="mission-title" aria-label="Mission Control">
+     <button type="button" id="home-patch" aria-label="Find a hidden constellation in my sky" title="Follow five stars home" disabled>
+     <svg class="crew-patch" viewBox="0 0 72 72" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="36" cy="36" r="34"/>
+      <g class="crew-stars" fill="currentColor" stroke="none">
+       <path d="M21 17l1.7 4.8 5.1.1-4.1 3.1 1.5 4.9-4.2-3-4.2 3 1.5-4.9-4.1-3.1 5.1-.1Z"/>
+       <path d="M36 12l1.7 4.8 5.1.1-4.1 3.1 1.5 4.9-4.2-3-4.2 3 1.5-4.9-4.1-3.1 5.1-.1Z"/>
+       <path d="M51 17l1.7 4.8 5.1.1-4.1 3.1 1.5 4.9-4.2-3-4.2 3 1.5-4.9-4.1-3.1 5.1-.1Z"/>
+      </g>
+      <g transform="rotate(-19 36 44)">
+       <path fill="currentColor" stroke="none" d="M24 46a12 12 0 1 1 24 0Q36 47 24 46Zm1 3q11 1 22 0a12 12 0 0 1-22 0Z"/>
+       <path d="M22 40C-19 51 91 51 50 40" stroke-linecap="round"/>
+      </g>
+     </svg>
+     </button>
+     Mission Control
+    </h3>
+    <p class="crew-note">My wife, our mission commander.</p>
+   </div>
+  </section>
  </div>
 </section>
 <section id="contact" class="wrap chapter">

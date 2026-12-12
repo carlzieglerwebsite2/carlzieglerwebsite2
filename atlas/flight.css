@@ -32,6 +32,28 @@
 #flight button:disabled{opacity:.6}
 #flight button:focus-visible,#flight a:focus-visible{outline-offset:3px}
 
+/* Home is a discovery in the free sky, independent of the numbered tour. */
+#home-stars{position:absolute;left:0;top:0;z-index:3;line-height:1;color:var(--gold);border-radius:14px;pointer-events:none}
+#pages #home-stars{display:block;position:relative;width:min(85%,260px);margin:30px auto 56px;pointer-events:auto}
+#home-stars svg{width:100%;overflow:visible;filter:drop-shadow(0 1px 4px #020816)}
+#home-stars .roofline{stroke-dasharray:1;stroke-dashoffset:1;opacity:.9}
+#home-stars span{position:absolute;left:50%;top:90%;transform:translateX(-50%) rotate(-6deg);min-width:80px;line-height:44px;font-family:Caveat,cursive;font-size:clamp(23px,2.1vw,33px);color:var(--text);text-shadow:0 0 6px #000,0 1px 5px #000;opacity:0;white-space:nowrap}
+#home-stars.traced .roofline{stroke-dashoffset:0}
+#home-stars.traced :is(use,.roofline,span){pointer-events:all;cursor:pointer}
+#home-stars.traced span{opacity:1}
+#home-stars:is(:hover,:focus-visible) .roofline{stroke-width:2.5}
+#home-stars:is(:hover,:focus-visible) span{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ #flight:not(.motion-held) #home-stars.traced .roofline{animation:draw-home 1.3s ease-out both}
+ #flight:not(.motion-held) #home-stars.traced span{animation:label-home .45s .85s both}
+ @keyframes draw-home{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes label-home{from{opacity:0}to{opacity:1}}
+}
+#pages .family-note img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:56% center;max-height:none;border-radius:10px}
+.family-note .signature{font:28px/1.1 Caveat,cursive;color:var(--gold);margin:0}
+.family-note .links{justify-content:space-between}
+.family-note .sheet-action{margin:0}
+
 /* Fixed navigation keeps its footprint as the background changes. */
 .helm{position:fixed;inset:0 0 auto;z-index:80;background:transparent;transition:background .45s var(--ease),box-shadow .45s var(--ease)}
 .sky-rim{margin:auto;width:92%;max-width:1640px;display:flex;align-items:center;justify-content:space-between;height:var(--nav);gap:16px;border-bottom:1px solid #c0d2eb29}
@@ -48,6 +70,7 @@
 .helm .systems{gap:14px}
 .helm :is(.wordmark,.getcv){white-space:nowrap}
 .helm #nav{gap:clamp(14px,1.65vw,34px)}
+@media(min-width:921px){.helm .more div{max-height:calc(100dvh - var(--nav));overflow-y:auto}}
 .reading .helm,html:not(.flying,.preflight) .helm{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);box-shadow:0 1px var(--line)}
 .reading .sky-rim{border-color:transparent}
 
