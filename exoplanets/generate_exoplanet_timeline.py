@@ -7,7 +7,7 @@ gives one self-consistent row per confirmed planet.
 
 Running this file refreshes three website deliverables:
 
-  exoplanets/data/exoplanets.json
+  labs/catalog.js
   downloads/exoplanet_plots_dark.zip
   downloads/exoplanet_plots_light.zip
 
@@ -373,7 +373,7 @@ def write_browser_json(data: pd.DataFrame, path: Path, end_year: int) -> None:
         },
         "planets": planets,
     }
-    path.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    path.write_text("window.exoplanets=" + json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
 def method_color(method: object) -> str:
@@ -589,7 +589,7 @@ def main() -> None:
     print("Discovery-method counts:")
     print(data["discoverymethod"].fillna("Other").value_counts().to_string())
 
-    json_path = site_root / "exoplanets" / "data" / "exoplanets.json"
+    json_path = site_root / "labs" / "catalog.js"
     # --end-year controls the downloadable frame range only.  The live browser
     # explorer should always expose the complete catalog through the current
     # year even when someone builds a historical subset of static figures.

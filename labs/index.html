@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Classify a simulated planet signal and see how the confirmed exoplanet population has grown.">
+<title>Observing labs | Carl Ziegler</title>
+<link rel="canonical" href="https://carlziegler.space/labs/">
+<link rel="icon" href="../atlas/mark.svg">
+<link rel="stylesheet" href="../atlas/base.css">
+<link rel="stylesheet" href="labs.css">
+<script defer src="../atlas/common.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast"><div class="rim">
+<a class="wordmark" href="../index.html#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" fill="none" aria-hidden="true"><g stroke="#ffc17d" stroke-width="1.6"><ellipse cx="30" cy="25" rx="30" ry="10" transform="rotate(-34 30 25)"/><circle cx="18" cy="32" r="5" fill="#ffb86e"/><circle cx="42" cy="17" r="8" fill="#09172a"/></g><path fill="#fff4d9" d="M42 3Q43 16 56 17Q43 18 42 31Q41 18 28 17Q41 16 42 3"/><circle cx="12" cy="12" r="1.7" fill="#fff4d9"/></svg><span>Carl Ziegler</span></a>
+<nav id="nav" aria-label="Main">
+<a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#teaching">Teaching</a><a href="../index.html#gravitas">Gravitas</a>
+<details class="more"><summary>More</summary><div>
+<a href="../index.html#about">About me</a><a href="../index.html#flight">3D sky &amp; SOAR</a><a href="../index.html#ai-science">Machine learning</a><a href="../labs/index.html">Observing labs</a><a href="../labs/index.html#exoplanet-explorer">Exoplanet explorer</a><a href="../index.html#outreach">Outreach</a><a href="../index.html#crew">My crew</a><a href="../CV_condensed.pdf">One-page CV ↗</a></div></details>
+<a href="../index.html#contact">Contact</a>
+</nav>
+<a href="../carlziegler_CV.pdf" class="getcv" aria-label="View CV, full academic PDF">View CV <span>↗</span></a>
+<button id="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" width="26" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<main class="wrap chapter" id="main"><p class="eyebrow">Built for my students</p><h1>Observing labs</h1>
+<div class="links"><a href="#vetting-lab">Candidate screener</a><a href="#exoplanet-explorer">Exoplanet explorer</a><a href="../soar-tess/index.html#speckle">Speckle imaging →</a><a href="../soar-tess/index.html#results">Binary stars →</a><a href="../roboao-kepler/index.html#resolve">Adaptive optics &amp; transits →</a></div>
+<noscript>Enable JavaScript to try the labs. The downloadable plots and research pages are available without it.</noscript>
+<article class="method-lab extended-lab vetting-lab" id="vetting-lab">
+<div class="interactive-lab-topline">
+<div>
+<p class="eyebrow">Simulated cases</p>
+<h2>Planet or impostor?</h2>
+<div class="vetting-scoreboard"><span id="vetting-case-count">Case <strong>1 / 4</strong></span><span id="vetting-score">Screening score <strong>0 / 0</strong></span></div>
+</div>
+<p class="lab-intro">A transit is only the beginning. Read the light curve, centroid, high-resolution image, and color information, then decide what is actually producing the signal.</p>
+</div>
+<div aria-label="Interactive exoplanet candidate screening challenge" class="vetting-board">
+<section class="candidate-visual" id="candidate-visual">
+<div class="candidate-meta">
+<div><span>Simulated candidate</span><strong id="candidate-name">CZ-SIM 2416.01</strong></div>
+<div class="candidate-period"><span>Period / depth</span><strong id="candidate-period">8.73 d · 0.74%</strong></div>
+</div>
+<div class="vetting-lightcurve-wrap">
+<div class="visual-kicker"><span>Phase-folded TESS photometry</span><strong id="candidate-morphology-label">U-shaped event</strong></div>
+<svg aria-labelledby="vetting-curve-title" class="vetting-lightcurve" preserveaspectratio="none" role="img" viewbox="0 0 520 150">
+<title id="vetting-curve-title">Simulated phase-folded transit light curve</title>
+<path class="grid-line" d="M8 30H512 M8 65H512 M8 100H512 M8 135H512"></path>
+<path class="signal-line" id="candidate-signal-line" d="M8 42 H190 C205 42 210 95 226 95 H294 C310 95 315 42 330 42 H512"></path>
+<ellipse class="secondary-mark" id="candidate-secondary-mark" cx="405" cy="60" rx="22" ry="15"></ellipse>
+</svg>
+</div>
+<div class="vetting-field-wrap" id="vetting-field">
+<span class="field-caption">TESS aperture + centroid motion</span>
+<span aria-hidden="true" class="aperture-ring"></span>
+<span aria-hidden="true" class="field-source target"></span>
+<span aria-hidden="true" class="field-source neighbor"></span>
+<span aria-hidden="true" class="centroid-arrow"></span>
+<span class="field-scale">1 pixel</span>
+</div>
+</section>
+<section class="evidence-console">
+<div class="evidence-console-header"><h4>Follow-up evidence</h4><span>Four independent checks</span></div>
+<div class="evidence-grid">
+<div class="evidence-card" data-state="positive" id="evidence-morphology"><div class="evidence-card-label"><span>Transit morphology</span><button aria-haspopup="dialog" aria-label="Why transit morphology matters" class="evidence-help-trigger" data-evidence-help="morphology" type="button">?</button></div><strong id="evidence-morphology-value">U-shaped; odd/even agree</strong><small id="evidence-morphology-note">No detectable secondary eclipse</small></div>
+<div class="evidence-card" data-state="positive" id="evidence-centroid"><div class="evidence-card-label"><span>Difference-image centroid</span><button aria-haspopup="dialog" aria-label="Why the difference-image centroid matters" class="evidence-help-trigger" data-evidence-help="centroid" type="button">?</button></div><strong id="evidence-centroid-value">0.05 px from target</strong><small id="evidence-centroid-note">Signal is spatially consistent with the target</small></div>
+<div class="evidence-card" data-state="positive" id="evidence-speckle"><div class="evidence-card-label"><span>Speckle imaging</span><button aria-haspopup="dialog" aria-label="Why speckle imaging matters" class="evidence-help-trigger" data-evidence-help="speckle" type="button">?</button></div><strong id="evidence-speckle-value">No companion detected</strong><small id="evidence-speckle-note">Δmag 5.2 sensitivity at 0.2″</small><i aria-hidden="true" class="mini-speckle"></i></div>
+<div class="evidence-card" data-state="positive" id="evidence-color"><div class="evidence-card-label"><span>Color + Gaia</span><button aria-haspopup="dialog" aria-label="Why color observations and Gaia matter" class="evidence-help-trigger" data-evidence-help="color" type="button">?</button></div><strong id="evidence-color-value">g′ and z′ depths agree</strong><small id="evidence-color-note">RUWE 1.03 · no astrometric warning</small></div>
+</div>
+<dialog aria-describedby="evidence-help-why" aria-labelledby="evidence-help-title" class="evidence-help-dialog" id="evidence-help-dialog">
+<div class="evidence-help-shell">
+<div class="evidence-help-head"><div><span class="evidence-help-kicker">Screening guide</span><h4 id="evidence-help-title">Transit morphology</h4></div><button aria-label="Close screening guide" class="evidence-help-close" id="evidence-help-close" type="button">×</button></div>
+<p class="evidence-help-why" id="evidence-help-why"></p>
+<div class="evidence-help-guidance">
+<section><strong>Planet-like clues</strong><p id="evidence-help-look-for"></p></section>
+<section><strong>Red flags and caveats</strong><p id="evidence-help-caveat"></p></section>
+</div>
+<p class="evidence-help-footer">No single diagnostic proves that a signal is planetary. A strong disposition is the explanation that fits all of the available evidence at once.</p>
+</div>
+</dialog>
+<p class="verdict-prompt">Your disposition</p>
+<div class="verdict-grid" role="group" aria-label="Choose the candidate disposition">
+<button class="verdict-button" data-verdict="planet" type="button">Strong planet candidate</button>
+<button class="verdict-button" data-verdict="diluted" type="button">Planet diluted by companion</button>
+<button class="verdict-button" data-verdict="eb" type="button">Eclipsing binary on target</button>
+<button class="verdict-button" data-verdict="background" type="button">Background contaminant</button>
+</div>
+<div aria-live="polite" class="verdict-feedback" id="verdict-feedback"><strong>Make the call.</strong> The strongest disposition should explain all four measurements at once.</div>
+<button class="screen-next" id="screen-next" type="button">Next simulated candidate →</button>
+</section>
+</div>
+</article>
+   <section id="exoplanet-explorer" class="exoplanet-section">
+    <div class="section-header">
+<div>
+<p class="eyebrow">Interactive exoplanet census</p>
+<h2>Exoplanet explorer</h2>
+</div>
+<p>
+            Press Play to rebuild the August 2026 catalog from 1991. Search for a system or select a world to see its properties and how it was found.
+          </p>
+</div>
+<details class="exo-intro-note"><summary>How are planet sizes plotted?</summary><p>One point represents one confirmed planet using the NASA Exoplanet Archive's default parameter set. This intentionally combines the radius and mass populations on <em>one</em> radius-like axis. A measured radius is used when available. Otherwise a measured mass is converted to an approximate radius-equivalent with the piecewise <a href="https://doi.org/10.3847/1538-4357/834/1/17" rel="noopener" target="_blank">Chen &amp; Kipping (2017) Forecaster relation</a>. Those open, inferred points are population guides, not radius measurements, and the relation has substantial intrinsic scatter.</p></details>
+
+<article aria-label="Interactive exoplanet discovery timeline" class="exo-explorer">
+<div class="exo-toolbar">
+<div class="exo-year-tools">
+<span class="exo-toolbar-label">Discovery year</span>
+<div class="exo-year-row">
+<button aria-label="Previous year" class="button exo-step-control" id="exo-year-prev" title="Previous year" type="button"><span aria-hidden="true" class="exo-step-arrow">←</span><span>Previous year</span></button>
+<output aria-live="polite" class="exo-year-badge" id="exo-year" for="exo-year-range">2026</output>
+<button aria-label="Next year" class="button primary exo-step-control exo-step-next" id="exo-year-next" title="Next year" type="button"><span>Next year</span><span aria-hidden="true" class="exo-step-arrow">→</span></button>
+</div>
+<div class="exo-year-secondary">
+<button aria-label="Play discovery timeline" class="button compact exo-play-control" id="exo-year-play" title="Play timeline" type="button"><span aria-hidden="true">▶</span> Play</button>
+<input aria-label="Jump to discovery year" class="exo-year-range" id="exo-year-range" max="2026" min="1991" step="1" type="range" value="2026"/>
+<span class="exo-jump-label">drag to jump</span>
+</div>
+<div class="exo-search-row">
+<input aria-label="Search planet or host star" autocomplete="off" class="exo-search" id="exo-search" placeholder="Search planet or host star…" type="search"/>
+<span aria-live="polite" class="exo-search-status" id="exo-search-status">Loading…</span>
+</div>
+</div>
+</div>
+
+<div aria-live="polite" class="exo-milestone-banner" id="exo-milestone"></div>
+
+<div class="exo-stage-grid">
+<div class="exo-chart-column">
+<div class="exo-chart-shell" id="exo-chart-shell">
+<canvas aria-label="Scatter plot of confirmed exoplanets by discovery year. Use the year slider or arrow keys to move through time; hover or tap points for planet details." class="exo-chart" id="exo-chart" role="img" tabindex="0"></canvas>
+<div aria-live="polite" class="exo-loading" id="exo-loading">Loading the confirmed-planet census …</div>
+<div class="exo-tooltip" hidden id="exo-tooltip" role="dialog"></div>
+</div>
+<div class="exo-chart-caption">
+<span><i aria-hidden="true" class="exo-key-new"></i> white edge = new that year</span>
+<span><i aria-hidden="true" class="exo-key-inferred"></i> open circle = mass-derived radius-equivalent</span>
+<span><i aria-hidden="true" class="exo-key-milestone">★</i> milestone</span>
+<span><i aria-hidden="true" class="exo-key-solar"></i> Solar System</span>
+<span>Hover a point · click/tap to pin details</span>
+</div>
+</div>
+
+<aside aria-label="Cumulative discovery counts" class="exo-sidebar">
+<div class="exo-count-topline">
+<strong>Cumulative census</strong>
+<div aria-label="Display counter as counts or share" class="exo-mode-toggle">
+<button aria-pressed="true" class="exo-mode-button active" data-count-mode="count" type="button">Counts</button>
+<button aria-pressed="false" class="exo-mode-button" data-count-mode="share" type="button">Share</button>
+</div>
+</div>
+<div class="exo-total-card">
+<strong class="exo-total-value" id="exo-total-value">, </strong>
+<span class="exo-total-note" id="exo-total-note">confirmed planets</span>
+<span class="exo-new-note" id="exo-new-note"></span>
+</div>
+<div class="exo-method-list" id="exo-method-list"></div>
+<p class="exo-method-hint">Hover a discovery method to see how it works. Click it to hide or restore its points. In Share mode, method percentages refer to the cumulative catalog in the selected year.</p>
+</aside>
+</div>
+
+<div class="exo-feature-bar">
+<span class="exo-feature-title">Population features</span>
+<div class="exo-region-buttons">
+<button aria-pressed="false" class="exo-region-button" data-exo-region="neptune" type="button">Hot Neptune desert</button>
+<button aria-pressed="false" class="exo-region-button" data-exo-region="valley" type="button">Radius valley</button>
+<button aria-pressed="false" class="exo-region-button" data-exo-region="giantvalley" type="button">Giant-planet period valley</button>
+<button aria-pressed="false" class="exo-region-button" data-exo-region="hotjupiter" type="button">Hot-Jupiter pile-up</button>
+<button aria-pressed="true" class="exo-reference-button active" id="exo-solar-system" type="button">Solar System reference</button>
+</div>
+<div class="exo-region-info" id="exo-region-info"><span><strong>Choose a population feature.</strong> Click a name above to shade that feature on the plot and read the leading physical interpretation. Boundaries are empirical guides, not hard exclusions.</span></div>
+</div>
+</article>
+
+<div class="exo-downloads">
+<a class="button compact primary" href="https://github.com/carlzieglerwebsite2/carlzieglerwebsite2/tree/master/exoplanets" rel="noopener" target="_blank">View plotting code</a>
+<a class="button compact" download href="../downloads/exoplanet_plots_dark.zip">Download dark plots (.zip)</a>
+<a class="button compact" download href="../downloads/exoplanet_plots_light.zip">Download light plots (.zip)</a>
+<p class="exo-update-line" id="exo-update-line">Loading data provenance…</p>
+</div>
+   </section>
+</main><footer class="end"><div class="rim"><span>© Carl Ziegler</span><a href="../CV_condensed.pdf">One-page CV ↗</a><a href="../carlziegler_CV.pdf">Academic CV ↗</a><a href="#top">Back to top ↑</a></div></footer><script src="screener.js"></script>
+<script src="catalog.js"></script>
+<script src="explorer.js"></script>
+</body></html>

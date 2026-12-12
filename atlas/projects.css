@@ -1,0 +1,60 @@
+/* Layout shared by the three observing programs and field journal */
+:root{--cyan:var(--blue);--laser:var(--gold);--panel:var(--surface);--ink:var(--text)}
+.project-intro{padding:65px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:6%}
+.project-intro h1,.journal-hero h1{font-size:clamp(52px,6.4vw,92px);letter-spacing:-.06em}
+.project-intro .hero-lede{font-size:clamp(18px,1.45vw,22px);max-width:32em;line-height:1.55}
+.project-intro figure img{width:100%;aspect-ratio:1.28;object-fit:cover;border-radius:14px}
+.project-intro figure figcaption{font-size:13px}
+.project-intro .links{gap:10px 18px;margin-top:28px;font-size:15px}
+.project-intro .links a{padding:5px 0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.button.compact{padding:9px 16px;min-height:44px;font-size:14px}
+.stats{background:#f8eddc;padding-block:32px;box-shadow:0 0 0 100vw #f8eddc;clip-path:inset(0 -100vw);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding-inline:23px;line-height:1.4}
+.stat+.stat{border-left:1px solid #9d785952}
+.stat strong{display:block;font:clamp(26px,2.65vw,44px)/1.2 var(--display);color:var(--bg);letter-spacing:-.04em}
+.stat span{display:block;color:#374452;margin-top:10px;font-size:15px}
+.section{padding:clamp(54px,7vw,104px) 0}
+.section.alt{background:var(--bg-2);border-block:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1.04fr 1fr;gap:6%;align-items:center;margin:0 0 46px}
+.section-head h2{font-size:clamp(34px,3.65vw,58px)}
+.section-head>p{line-height:1.65;margin:0}
+.section h3{font-size:clamp(23px,2.18vw,35px)}
+.section h2.smaller{margin:44px 0 24px;font-size:clamp(29px,3.4vw,48px)}
+.section :is(.kicker,.eyebrow){color:var(--gold);letter-spacing:.08em;font-size:12px}
+.section .text-link,.section .paper-links a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-bright)}
+.section .paper-links a:hover,.section .text-link:hover{color:var(--text)}
+.section :is(input[type=range],button){min-height:44px;cursor:pointer;accent-color:var(--gold)}
+.section input[type=range]{margin:0;width:100%}
+.section .microcopy{color:var(--muted);font-size:14px}
+.section .section-head.compact{margin-top:65px}
+.project-intro .button:first-child{min-width:130px}
+.feature-media button,.story-card button{margin:14px;display:block;color:var(--gold);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.feature-media button:only-child{margin:36px}
+.article-end{margin:38px auto 58px}
+.journal-hero{padding-block:65px 45px}
+.journal-hero p:not(.kicker){max-width:700px}
+.section :is(.instrument-copy,.paper-copy,.finding-card,.legacy-card,.team-card,.strategy-caption,.hardware-card,.story-card,.feature-copy) p{line-height:1.6}
+.section :is(.paper-copy,.instrument-copy,.story-card,.hardware-card,.legacy-card,.finding-card) h3{font:clamp(23px,2.1vw,33px)/1.15 var(--display);letter-spacing:-.035em}
+@media(max-width:920px){
+ .project-intro,.section-head{grid-template-columns:1fr;gap:26px}
+ .project-intro figure img{aspect-ratio:2}
+ .stats{grid-template-columns:1fr 1fr;row-gap:24px}
+ .stat:nth-child(3){border:0}
+ .stat{padding-inline:16px}
+}
+@media(max-width:600px){
+ .project-intro{padding:42px 0}
+ .project-intro h1,.journal-hero h1{font-size:clamp(42px,11.6vw,66px)}
+ .project-intro figure img{aspect-ratio:1.4}
+ .project-intro .links{font-size:14px}
+ .stat{padding:0 10px}
+ .stat span{font-size:14px}
+ .hero-actions .button{padding-inline:16px;font-size:14px}
+ .section-head{margin-bottom:22px}
+ .section .mini-specs{grid-template-columns:1fr}
+ .section .mini-specs>div{border-bottom:1px solid var(--line)}
+ .section .legacy-card{display:block}
+ .section .legacy-card a{margin-top:14px}
+}
+@media print{.stats{box-shadow:none}.project-intro{padding:14pt 0}.project-intro h1{font-size:30pt}.section *{background:white!important;color:black!important}}

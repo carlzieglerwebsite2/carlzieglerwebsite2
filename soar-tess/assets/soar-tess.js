@@ -1,20 +1,5 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const revealItems = document.querySelectorAll('.reveal:not(.visible)');
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('visible'));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-    revealItems.forEach((el) => observer.observe(el));
-  }
-
   const canvas = document.getElementById('acf-canvas');
   const separation = document.getElementById('acf-separation');
   const angle = document.getElementById('acf-angle');
@@ -297,9 +282,9 @@
     if (distance <= 50) {
       modelCallout.innerHTML = `<b>Close binaries are uncommon here.</b> At ${distance} AU, planet-candidate hosts have only about ${occurrence}% as many companions as comparable ordinary stars.`;
     } else if (distance <= 100) {
-      modelCallout.innerHTML = `<b>The shortage is beginning to ease.</b> At ${distance} AU, planet-candidate hosts have about ${occurrence}% of the ordinary companion rate—but close binaries are still much less common.`;
+      modelCallout.innerHTML = `<b>The shortage is beginning to ease.</b> At ${distance} AU, planet-candidate hosts have about ${occurrence}% of the ordinary companion rate, though close binaries are still much less common.`;
     } else if (distance <= 500) {
-      modelCallout.innerHTML = `<b>Looking more typical.</b> At ${distance} AU, the model reaches about ${occurrence}% of the ordinary companion rate. The transition is gradual, with its halfway point at 74 AU.`;
+      modelCallout.innerHTML = `<b>Looking more typical.</b> At ${distance} AU, the model reaches about ${occurrence}% of the ordinary companion rate. The smooth fit has a midpoint of 74 au. A step fits nearly as well.`;
     } else {
       modelCallout.innerHTML = `<b>Wide binaries look broadly normal.</b> This close-range model was fitted only through 300 AU. Gaia provides the independent check at ${distance.toLocaleString()} AU and beyond—and finds no large pileup of the missing close companions.`;
     }

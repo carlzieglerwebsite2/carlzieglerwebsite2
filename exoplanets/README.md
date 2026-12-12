@@ -1,8 +1,8 @@
 # The Growing Exoplanet Census
 
-This directory contains the reproducible data/plot pipeline for the interactive exoplanet timeline at [carlziegler.space](https://carlziegler.space/#exoplanet-explorer).
+This directory contains the reproducible data/plot pipeline for the interactive exoplanet timeline at [carlziegler.space](https://carlziegler.space/labs/#exoplanet-explorer).
 
-The explorer is intentionally built with the same no-build-stack approach as the rest of the site. The browser visualization is a native Canvas component (`assets/js/exoplanet-explorer.js`) and the static figures are produced with Python/Matplotlib.
+The explorer is intentionally built with the same no-build-stack approach as the rest of the site. The browser visualization is a native Canvas component (`labs/explorer.js`) and the static figures are produced with Python/Matplotlib.
 
 ## What the explorer does
 
@@ -42,7 +42,7 @@ python3 exoplanets/generate_exoplanet_timeline.py
 Dependencies are `numpy`, `pandas`, and `matplotlib`. The script refreshes:
 
 ```text
-exoplanets/data/exoplanets.json
+labs/catalog.js
 downloads/exoplanet_plots_dark.zip
 downloads/exoplanet_plots_light.zip
 ```
@@ -82,10 +82,10 @@ The explorer shades a deliberately broad 10–100 day region at giant-planet rad
 ## Website files
 
 ```text
-index.html                              # section markup and download buttons
-assets/css/exoplanet-explorer.css      # responsive dark/light component styles
-assets/js/exoplanet-explorer.js        # Canvas plot and all interaction
-exoplanets/data/exoplanets.json        # generated browser dataset
+labs/index.html                         # section markup and download buttons
+labs/labs.css                          # observing lab styles
+labs/explorer.js        # Canvas plot and all interaction
+labs/catalog.js        # generated browser dataset
 exoplanets/generate_exoplanet_timeline.py
 downloads/exoplanet_plots_dark.zip
 downloads/exoplanet_plots_light.zip
