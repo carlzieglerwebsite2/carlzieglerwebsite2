@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · No Stars Found | Carl Ziegler</title>
+<meta name="theme-color" content="#040b17">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/atlas/mark.svg">
+<link rel="stylesheet" href="/atlas/base.css">
+<style>
+ :root{
+  --bg:#040b17;--bg-2:#081628;--line:#b8d8ff2c;--line-bright:#ffc38385;
+  --text:#fff6e5;--muted:#b9c9df;--gold:#ffc182;--teal:#8cdbd3;
+  --display:Fraunces,Georgia,"Times New Roman",serif;
+  --sans:DM,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:Mono,ui-monospace,SFMono-Regular,Menlo,monospace;
+  --script:Caveat,Georgia,serif;
+  color-scheme:dark;
+ }
+ *{box-sizing:border-box}
+ html,body{height:100%}
+ body{
+  margin:0;background:radial-gradient(ellipse at 68% 42%,#0c203c 0%,#051021 55%,#040b17 100%);
+  color:var(--text);font:17px/1.6 var(--sans);
+  display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden;
+ }
+ a{color:var(--gold);text-decoration:none}
+ a:focus-visible{outline:3px solid #87e7fb;outline-offset:4px}
+ #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+ /* Top rail matching the 3D observatory header */
+ .helm{position:relative;z-index:2;border-bottom:1px solid #c0d2eb22;background:linear-gradient(180deg,#030914cc,transparent)}
+ .rim{width:min(92%,1240px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+ .helm .rim{height:74px}
+ .wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--text);font:24px/1 var(--display);letter-spacing:-.04em;white-space:nowrap}
+ .wordmark svg{width:40px;height:34px;flex:none;display:block}
+ .nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);font-size:15px}
+ .nav-links a{color:var(--text);transition:color .2s}
+ .nav-links a:hover{color:var(--gold)}
+ .getcv{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--line-bright);border-radius:99px;font:700 14px/1.2 var(--sans);color:var(--gold);white-space:nowrap;transition:background .2s}
+ .getcv:hover{background:#ffc1821c;color:var(--text)}
+
+ /* Main 404 stage */
+ main{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:clamp(36px,6vh,72px) 0}
+ .lost{width:min(90%,1120px);margin-inline:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,76px);align-items:center}
+ .eyebrow{display:flex;align-items:center;gap:12px;font:12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+ .eyebrow:before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+ h1{font:400 clamp(46px,6.2vw,84px)/1.04 var(--display);letter-spacing:-.05em;margin:0 0 20px;text-wrap:balance;text-shadow:0 4px 26px #0009}
+ .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.58;color:#dce6f4;max-width:30em;margin:0 0 22px}
+ .readout{display:inline-flex;flex-wrap:wrap;gap:8px 18px;padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#071427cc;backdrop-filter:blur(10px);font:12.5px/1.5 var(--mono);color:var(--muted);margin-bottom:28px}
+ .readout b{color:var(--gold);font-weight:400;margin-right:5px}
+ .readout code{color:var(--text);font:inherit;word-break:break-all}
+ .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+ .gold{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:12px 24px;border-radius:99px;background:var(--gold);color:#061326;font:700 15px/1.2 var(--sans);transition:background .2s,transform .2s}
+ .gold:hover{background:#ffdaac;color:#061326;transform:translateY(-1px)}
+ .quiet{color:var(--text);font:700 15px/1.2 var(--sans);border-bottom:1px solid #fff6e566;padding-bottom:3px;transition:color .2s,border-color .2s}
+ .quiet:hover{color:var(--gold);border-color:var(--gold)}
+
+ /* Empty eyepiece visual */
+ .eyepiece{margin:0;justify-self:center;width:min(100%,350px);text-align:center}
+ .lens{position:relative;aspect-ratio:1;border-radius:50%;padding:9px;
+  background:conic-gradient(from 210deg,#8f6b46,#ffe0a2 18%,#94663a 34%,#ffd595 55%,#8d6440 76%,#ffe0a2 92%,#8f6b46);
+  box-shadow:0 0 0 1px #ffe3b244,0 28px 80px #000b,0 0 70px #6c8bff18}
+ .lens:before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(#0000 0 .9deg,#2a1a0b66 .9deg 1.1deg);pointer-events:none}
+ .lens-inner{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0a1b34 0%,#040c1c 74%);box-shadow:inset 0 0 38px #000;display:grid;place-items:center;overflow:hidden}
+ .reticle{width:76%;height:76%;stroke:#ffc182;stroke-width:1.15;fill:none;opacity:.88;display:block}
+ .reticle .ping{transform-origin:center;opacity:0;animation:ping 3.4s infinite}
+ .reticle .ping.late{animation-delay:1.7s}
+ @keyframes ping{0%{opacity:0;transform:scale(.75)}20%{opacity:.72}100%{opacity:0;transform:scale(1.65)}}
+ .compass{position:absolute;font:11px var(--mono);color:#ffe6bdcc;pointer-events:none}
+ .compass.n{top:13px;left:50%;transform:translateX(-50%)}
+ .compass.e{left:15px;top:50%;transform:translateY(-50%)}
+ .scribble{position:absolute;bottom:18%;inset-inline:0;font:italic clamp(22px,2.2vw,28px)/1.1 var(--script);color:#ffd399;text-shadow:0 2px 8px #000;pointer-events:none}
+ .lens-cap{font:11.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:16px}
+
+ /* Footer */
+ .end{position:relative;z-index:2;border-top:1px solid var(--line);background:#040b17b3}
+ .end .rim{padding-block:20px;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:12px 24px}
+ .end span{margin-right:auto}
+ .end a{color:var(--muted)}
+ .end a:hover{color:var(--gold)}
+
+ @media(max-width:860px){
+  .nav-links{display:none}
+  .lost{grid-template-columns:1fr;gap:34px}
+  .eyepiece{width:min(76%,275px);order:-1}
+ }
+ @media(max-width:480px){
+  .wordmark{font-size:20px}
+  .wordmark svg{width:32px;height:27px}
+  .getcv{padding:7px 13px;font-size:13px}
+ }
+ @media(prefers-reduced-motion:reduce){.reticle .ping{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="helm"><div class="rim">
+ <a class="wordmark" href="/" aria-label="Carl Ziegler, home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="34" viewBox="0 0 60 50" fill="none" aria-hidden="true">
+   <g stroke="#ffc17d" stroke-width="1.6"><ellipse cx="30" cy="25" rx="30" ry="10" transform="rotate(-34 30 25)"/><circle cx="18" cy="32" r="5" fill="#ffb86e"/><circle cx="42" cy="17" r="8" fill="#09172a"/></g>
+   <path fill="#fff4d9" d="M42 3Q43 16 56 17Q43 18 42 31Q41 18 28 17Q41 16 42 3"/>
+   <circle cx="12" cy="12" r="1.7" fill="#fff4d9"/>
+  </svg>
+  <span>Carl Ziegler</span>
+ </a>
+ <nav class="nav-links" aria-label="Main">
+  <a href="/#research">Research</a>
+  <a href="/#adaptive">Telescope</a>
+  <a href="/#teaching">Teaching</a>
+  <a href="/#publications">Publications</a>
+  <a href="/#contact">Contact</a>
+ </nav>
+ <a href="/carlziegler_CV.pdf" class="getcv">View CV <span>↗</span></a>
+</div></header>
+
+<main>
+ <section class="lost" aria-labelledby="lost-title">
+  <div>
+   <p class="eyebrow">404 · Empty field</p>
+   <h1 id="lost-title">No stars found here!</h1>
+   <p class="lead">We slewed the telescope to these coordinates, stacked 1,000 speckle frames, and found nothing but dark sky. Either the page moved or it’s hiding behind a much brighter star.</p>
+   <div class="readout" role="status">
+    <span><b>Target</b><code id="bad-path">/404</code></span>
+    <span><b>Resolved</b>0 stars</span>
+    <span><b>SNR</b>0.0</span>
+   </div>
+   <div class="actions">
+    <a class="gold" href="/">Slew back to the 3D sky <span aria-hidden="true">→</span></a>
+    <a class="quiet" href="/#research">Browse research</a>
+    <a class="quiet" href="/#publications">Publications</a>
+   </div>
+  </div>
+  <figure class="eyepiece">
+   <div class="lens">
+    <div class="lens-inner">
+     <span class="compass n" aria-hidden="true">N</span>
+     <span class="compass e" aria-hidden="true">E</span>
+     <svg class="reticle" viewBox="-100 -100 200 200" aria-hidden="true">
+      <circle r="70" stroke-dasharray="2 6" opacity=".5"/>
+      <circle r="44" stroke-dasharray="36 24" opacity=".68"/>
+      <circle class="ping" r="36"/>
+      <circle class="ping late" r="36"/>
+      <path d="M0-82V-50M0 82V50M-82 0H-50M82 0H50"/>
+     </svg>
+     <span class="scribble" aria-hidden="true">Just dark sky…</span>
+    </div>
+   </div>
+   <figcaption class="lens-cap">SOAR HRCam · 0.04″ resolution · 0 targets</figcaption>
+  </figure>
+ </section>
+</main>
+
+<footer class="end"><div class="rim">
+ <span>© Carl Ziegler</span>
+ <a href="/CV_condensed.pdf">One-page CV ↗</a>
+ <a href="/carlziegler_CV.pdf">Academic CV ↗</a>
+ <a href="/">Home ↑</a>
+</div></footer>
+
+<script>
+(() => {
+ const el = document.getElementById('bad-path');
+ if (el && location.pathname && location.protocol !== 'file:') el.textContent = location.pathname;
+
+ const c = document.getElementById('sky'), ctx = c.getContext('2d');
+ if (!ctx) return;
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w = 0, h = 0, stars = [];
+ function resize() {
+   const dpr = Math.min(devicePixelRatio || 1, 2);
+   w = innerWidth; h = innerHeight;
+   c.width = w * dpr; c.height = h * dpr;
+   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+   stars = Array.from({length: Math.min(140, Math.floor(w * h / 9000))}, () => ({
+     x: Math.random() * w, y: Math.random() * h,
+     r: 0.5 + Math.random() * 1.2,
+     a: 0.25 + Math.random() * 0.65,
+     p: Math.random() * Math.PI * 2,
+     s: 0.4 + Math.random() * 1.2,
+     warm: Math.random() < 0.35
+   }));
+   draw(0);
+ }
+ function draw(t) {
+   ctx.clearRect(0, 0, w, h);
+   for (const s of stars) {
+     const tw = reduce ? 1 : 0.72 + 0.28 * Math.sin(t * 0.001 * s.s + s.p);
+     ctx.fillStyle = s.warm ? `rgba(255,205,148,${(s.a * tw).toFixed(2)})` : `rgba(210,228,255,${(s.a * tw).toFixed(2)})`;
+     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+   }
+   if (!reduce) requestAnimationFrame(draw);
+ }
+ addEventListener('resize', resize);
+ resize();
+})();
+</script>
+</body>
+</html>
