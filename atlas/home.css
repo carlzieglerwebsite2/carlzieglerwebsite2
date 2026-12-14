@@ -48,6 +48,9 @@ h1{font-size:clamp(64px,7.85vw,110px);white-space:nowrap;letter-spacing:-.069em;
 #pages img{background:white;border-radius:6px;max-height:205px;margin:auto}
 #pages figure figcaption{line-height:1.45;font-size:13px}
 #pages input{width:100%;border:1px solid var(--line);padding:12px 14px;margin:9px 0 16px;border-radius:8px;background:var(--surface)}
+.finder-note{border-left:2px solid var(--gold);padding:4px 14px;margin:10px 0;text-align:left}
+.finder-note strong{color:var(--text);font-weight:700;font-size:16px}
+#pages .finder-note p,#scope .finder-note p{font:16px/1.45 DM,Arial,sans-serif;margin:4px 0;color:var(--muted)}
 #matches,#list{max-height:calc(var(--size) - 80px);overflow:auto;padding:4px;scrollbar-color:var(--muted) var(--bg)}
 .record{width:100%;color:var(--gold);text-align:left;min-height:46px;font-size:15px;border-bottom:1px solid var(--line)}
 .record span{color:var(--muted);font-size:13px}
@@ -396,4 +399,26 @@ address a{color:inherit}
  .publication-title,.publication-journal,.publication-year{margin:1pt 0}
  .publication{padding:3pt 0}
  .intro .identity span{color:#222}
+}
+
+/* The two lines wrap independently, keeping the CV links easy to reach. */
+.end .night-log {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  gap:14px 28px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid var(--line);
+}
+.end #sfa-sky,.night-phase,.night-site { display:flex; align-items:center; gap:9px }
+.end #sfa-sky { flex-wrap:wrap; gap:9px 24px; font-size:14px; font-variant-numeric:tabular-nums }
+.end .night-log span { margin:0; width:auto }
+.night-site { color:var(--text) }
+#sfa-sun { color:var(--muted); border-left:1px solid var(--line); padding-left:9px }
+.night-phase svg { color:var(--gold); flex:none }
+.end #sign-off { margin:0; color:var(--gold); font:24px/1.14 Caveat,cursive; text-wrap:balance }
+@media(max-width:940px) {
+  .end .night-log { align-items:flex-start; flex-direction:column }
+}
+@media(max-width:600px) {
+  .end #sfa-sky { align-items:flex-start; flex-direction:column; font-size:13px }
+  .end .night-site { flex-wrap:wrap }
+  .end #sign-off { font-size:22px; margin-top:3px }
+  .end .night-log { margin-bottom:9px }
 }

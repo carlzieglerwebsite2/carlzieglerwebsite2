@@ -10,6 +10,66 @@ then upload the remaining files and folders in a second batch. Keep CNAME and in
 No build, package manager or server configuration is needed. The plotting
 script under exoplanets/ is an optional tool, separate from the website.
 
+Annual observatory decorations
+------------------------------
+All dates below include the last day and use America/Chicago. The site
+checks the date on load, at midnight, and when a sleeping tab returns.
+It needs no annual upload. Each observance has its own toggle next to
+Red-Light Mode. The browser remembers an off setting for that occurrence,
+including across January 1. The ordinary homepage returns between events.
+
+Dates                         Observance              Preview query
+December 28 to January 3      New Year's              ?holiday=newyear
+February 13 to 14             Valentine's Day         ?holiday=valentine
+March 14                      Pi Day                  ?holiday=piday
+Last Thursday of March        Opening Day             ?holiday=openingday
+April 1                       April Fools' Day        ?holiday=fools
+April 4 to 5                  First Contact Day       ?holiday=contact
+April 21 to 22                Earth Day               ?holiday=earth
+May 4                         Twin Suns               ?holiday=may4
+June 20 to 21                 Summer solstice         ?holiday=solstice
+July 2 to 5                   Independence Day        ?holiday=fourth
+July 20                       Apollo 11               ?holiday=apollo11
+August 11 to 13               Perseid meteor shower   ?holiday=perseids
+October 7                     Another orbit complete  ?holiday=birthday
+October 25 to 31              Halloween               ?holiday=halloween
+Sunday to Saturday of US
+Thanksgiving week             Thanksgiving            ?holiday=thanksgiving
+December 10 to 26             Christmas               ?holiday=christmas
+Any date                      No decorations          ?holiday=none
+
+Append a query to the homepage address, for example index.html?holiday=earth.
+Remove the query to return to the automatic calendar. Preview toggles leave
+the visitor's saved choice alone. The calendar uses the last Thursday in
+March for Opening Day regardless of the MLB schedule. The two June dates
+cover the solstice celebration. Neither requires a schedule download.
+
+Select the Valentine binary, redbird, April saucer, First Contact ship,
+twin suns, solstice sun, lunar lander or birthday orbit for a short note.
+Scroll to the telescope to see the corresponding eyepiece. Use the switch
+in the header to hide or restore the decorations. The switch and artwork
+are omitted in print. Reduced motion and Red-Light Mode keep the art still.
+
+Dates and header layout live in atlas/holidays.js. The original vector art
+is in atlas/holiday-art.js. Palette and motion live in atlas/holidays.css.
+For an update from the Gaia build, copy all files from the smaller update
+archive into their matching folders. Keep other files in place.
+Keep carlziegler_thesis_small.pdf in the root of the live repository.
+
+Observatory footer
+------------------
+The Moon icon, phase and rounded illuminated fraction are estimates from
+the Sun and Moon positions in atlas/astro.js. The footer refreshes once per
+minute while visible. SFA Observatory (31.7598 N, 94.6613 W) is in daylight
+when the solar center is no lower than 50 arcminutes below the horizon.
+Twilight lasts down to 18 degrees below the horizon. The readout describes
+sunlight only. It does not check the weather, opening hours or the visitor's
+location. No network service is needed.
+
+Edit the handwritten sign-offs in atlas/home.js. The telescope selects a
+separate observer's note on about one in fifteen completed slews. Instrument
+values and results are unaffected.
+
 Observing notebook
 ------------------
 The four entries live in index.html under #notebook, between outreach and
@@ -26,14 +86,9 @@ nested missing URLs and the current folder for local file previews.
 
 Gaia DR4 preprint
 ------------------
-In the root index.html, find GAIA_ARXIV_URL near the top. Paste the full
-https://arxiv.org/abs/ address between the empty quotes of the following tag.
-
-<meta name="gaia-arxiv" content="">
-
-That field controls the links in the Gaia station, Research and Publications.
-They stay hidden until the tag contains a full arXiv abstract URL. Save and
-upload index.html. The submitted status is independent of the preprint link.
+The gaia-arxiv meta tag in index.html links the Gaia station, Research
+and Publications to https://arxiv.org/abs/2612.17811. The journal status
+is independent of the preprint link.
 
 Using the sky
 -------------

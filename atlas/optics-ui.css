@@ -123,6 +123,7 @@ html:not(.js) :is(#adaptive,[data-open-scope]){display:none}
 #scope .t-strip canvas{width:100%;aspect-ratio:1;border-radius:6px;background:#040c1c;height:auto;min-width:0}
 #scope .t-strip span{font:11px var(--mono);color:var(--muted);text-align:center;letter-spacing:0}
 #scope .t-ask{margin-top:16px;text-align:center}
+#scope #observer-aside{display:block;margin-top:10px;font:italic 13px/1.4 DM,Arial,sans-serif;color:var(--muted)}
 #scope .t-ask p{color:var(--text);margin:0 0 12px}
 #scope .t-verdict{margin-top:16px}
 #scope .t-call{font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0}

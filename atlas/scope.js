@@ -287,10 +287,17 @@
   function stopRun() { Object.values(clients).forEach(c => c.stop()); }
   function fmtRA(ra) { const h = ra / 15, H = Math.floor(h), m = (h - H) * 60, M = Math.floor(m), S = (m - M) * 60; return `${String(H).padStart(2, '0')}h${String(M).padStart(2, '0')}m${S.toFixed(0).padStart(2, '0')}s`; }
   function fmtDec(dec) { const s = dec < 0 ? '−' : '+', a = Math.abs(dec), D = Math.floor(a), m = (a - D) * 60; return `${s}${String(D).padStart(2, '0')}°${String(Math.floor(m)).padStart(2, '0')}′`; }
+  // A marginal note, separate from the instrument readouts. Roll only on a
+  // completed slew, never when redrawing an exposure or changing the view.
+  const asides = ['Coffee holding.', 'The red flashlight is in my other pocket.',
+    'Another perfectly good night to forget what time it is.', 'One more target. Probably.'];
   function openPanel() {
     const t = current, I = INSTR[t.inst];
     $('panel').hidden = false;$('panel').scrollTop=0;
     $('t-name').textContent = t.name;
+    const aside = $('observer-aside');
+    aside.hidden = Math.random() >= 1/15;
+    aside.textContent = aside.hidden ? '' : 'Observer’s note · ' + asides[Math.floor(Math.random()*asides.length)];
     const am = A.transitAirmass(t.dec, I.site.lat);
     $('t-meta').textContent = [t.sub, fmtRA(t.ra) + ' ' + fmtDec(t.dec), isFinite(am) ? 'airmass ' + am.toFixed(2) + ' at transit' : 'never rises here'].join(' · ');
     $('t-ask-name').textContent = t.name;
@@ -515,9 +522,17 @@
   $('scope-search').onsubmit = e => { e.preventDefault(); const b = $('scope-results').querySelector('button'); if (b) b.click(); };
   $('scope-q').oninput = find;
   function find() {
-    const q = $('scope-q').value.trim().toUpperCase().replace(/\s+/g, '');
+    const query = $('scope-q').value.trim();
+    const q = query.toUpperCase().replace(/\s+/g, '');
     const out = $('scope-results'); out.innerHTML = '';
     if (!q) { tour().forEach(add); return; }
+    const note = window.observingBook?.fieldNote?.(query,out,{scope:true});
+    if (note) {
+      announce(note.title+'. '+note.body);
+      const target = note.target && byKey.get('s'+note.target.tic);
+      if (target) add(target);
+      return;
+    }
     let m = [];
     const num = q.replace(/^(TOI|TIC|KOI|K0*|KEPLER)-?/, '').replace(/\.\d+$/, '');
     if (/^KEPLER/.test(q)) m = all.filter(t => t.host && t.host.toUpperCase().replace(/\s+/g, '').startsWith(q.replace(/[A-Z]$/, '')));

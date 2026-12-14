@@ -121,8 +121,8 @@ html:not(.js) #crew-star[data-open-scope]{display:inline;color:inherit;text-deco
 /* Opening view and target annotation */
 .welcome{position:absolute;top:49.6%;left:var(--left);width:46%;transform:translateY(-50%);text-shadow:0 3px 22px #000a;transition:opacity .24s,visibility .24s}
 #flight:not([data-scene="0"]) .welcome{visibility:hidden;opacity:0;pointer-events:none}
-.welcome .eyebrow{font-size:clamp(11px,.96vw,15px);letter-spacing:.095em;margin-bottom:20px;color:var(--gold)}
-@media(min-width:768px) and (max-width:1240px),(max-width:625px),(max-height:460px){
+.welcome .eyebrow{font-size:clamp(11px,.9vw,14px);letter-spacing:.075em;margin-bottom:20px;color:var(--gold)}
+@media(max-width:1240px),(max-height:460px){
  .welcome .rank-divider{display:none}
  .welcome .directorship{display:block}
 }

@@ -47,6 +47,44 @@
     return { ra, dec };
   }
   function sunAlt(date, lat, lon) { const s = sun(date); return altaz(s.ra, s.dec, localFrame(date, lat, lon)).alt; }
+  // Low-order lunar arguments relative to J2000. Keep the signed elongation
+  // for waxing/waning and estimate the phase angle for the illuminated area.
+  // The footer only displays whole percentages, not an observing ephemeris.
+  function moonPhase(date) {
+    const t = (jd(date) - 2451545) / 36525;
+    const angle = deg => norm360(deg) * D2R;
+    const D = angle(297.85019 + 445267.1114*t - 0.001882*t*t);
+    const M = angle(357.52911 + 35999.05029*t - 0.000154*t*t);
+    const m = angle(134.9634 + 477198.86751*t + 0.008741*t*t);
+    const F = angle(93.2721 + 483202.01752*t - 0.003654*t*t);
+    const sin = Math.sin;
+    const lon = D + D2R * (
+      6.289*sin(m) + 1.274*sin(2*D-m) + 0.658*sin(2*D) + 0.214*sin(2*m)
+      - 2.101*sin(M) - 0.114*sin(2*F) - 0.059*sin(2*D-2*m)
+      - 0.057*sin(2*D-M-m) + 0.053*sin(2*D+m) + 0.046*sin(2*D-M)
+      + 0.041*sin(M-m) - 0.035*sin(D) - 0.031*sin(M+m) - 0.020*sin(2*M)
+    );
+    const lat = D2R * (5.128*sin(F) + 0.281*sin(m+F) + 0.278*sin(m-F) + 0.173*sin(2*D-F));
+    const separation = Math.acos(Math.cos(lon)*Math.cos(lat));
+    // Include the finite distance to the Sun, using the mean distance ratio.
+    const phase = Math.atan2(sin(separation), 0.00257 - Math.cos(separation));
+    const fraction = (1 + Math.cos(phase))/2;
+    const elongation = norm360(lon*R2D);
+    const waxing = elongation < 180;
+    const near = Math.round(elongation/90);
+    const primary = ['New Moon','First quarter','Full Moon','Last quarter'];
+    const name = Math.abs(elongation-near*90) <= 6 ? primary[near%4] :
+      (waxing ? 'Waxing ' : 'Waning ') + (fraction<.5 ? 'crescent' : 'gibbous');
+    return { name, fraction, waxing };
+  }
+
+  // Standard sunrise/sunset and astronomical twilight limits. This describes
+  // sunlight at the site, independent of clouds, moonlight or public hours.
+  function skyStatus(date, site) {
+    const alt = sunAlt(date, site.lat, site.lon);
+    return alt >= -50/60 ? 'Daytime' : alt > -18 ? 'Twilight' : 'Astronomical night';
+  }
+
   // Kasten & Young (1989) airmass
   function airmass(alt) { return alt <= 0 ? Infinity : 1 / (Math.sin(alt * D2R) + 0.50572 * Math.pow(alt + 6.07995, -1.6364)); }
   function transitAirmass(dec, lat) { return airmass(90 - Math.abs(lat - dec)); }
@@ -74,12 +112,12 @@
   const SITES = {
     soar: { name: 'SOAR', place: 'Cerro Pachón, Chile', lat: -30.2378, lon: -70.7337, tz: 'America/Santiago', D: 4.1 },
     palomar: { name: 'Palomar 1.5 m', place: 'Palomar Observatory, California', lat: 33.3563, lon: -116.8650, tz: 'America/Los_Angeles', D: 1.5 },
-    sfa: { name: 'SFA Observatory', place: 'Nacogdoches, Texas', lat: 31.6, lon: -94.7, tz: 'America/Chicago' }
+    sfa: { name: 'SFA Observatory', place: 'Nacogdoches, Texas', lat: 31.7598, lon: -94.6613, tz: 'America/Chicago' }
   };
   function localTime(date, tz) {
     try { return new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(date); }
     catch (e) { return ''; }
   }
 
-  window.Astro = { D2R, R2D, jd, gmst, lst, vec, radec, localFrame, altaz, dirFromAltAz, sun, sunAlt, airmass, transitAirmass, compass, dot, cross, normalize, visitor, SITES, localTime, norm360 };
+  window.Astro = { D2R, R2D, jd, gmst, lst, vec, radec, localFrame, altaz, dirFromAltAz, sun, sunAlt, moonPhase, skyStatus, airmass, transitAirmass, compass, dot, cross, normalize, visitor, SITES, localTime, norm360 };
 })();

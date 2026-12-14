@@ -281,10 +281,47 @@
    if(b.id==='save')postcard();
    if(b.id==='find-home'){close();book.flyHome();}
  });
+ // Look up the raw word before survey-ID punctuation is stripped. Only
+ // constants from this table reach the card, never the user's query.
+ const trek = ['40 Eridani A','About 16.5 light-years away. Still waiting for subspace radio.'];
+ const notes = new Map([
+   ['tatooine',['TOI-1338 b','One planet orbiting two stars. No moisture farms confirmed yet.',1338]],
+   ['enterprise',trek], ['vulcan',trek], ['star trek',trek],
+   ['pluto',['Pluto','Still a favorite.']],
+   ['cardinals',['St. Louis Cardinals','Checking the box score between exposures.']]
+ ]);
+ function fieldNote(value,out,{scope=false}={}) {
+   const key=value.trim().toLowerCase();
+   const entry=scope && key==='home'
+     ? ['Five stars','Try “home” in Find a star at the top of the page to see my favorite constellation.']
+     : notes.get(key);
+   if(!entry)return null;
+   const [title,body,toi]=entry;
+   const card=document.createElement('div');
+   card.className='finder-note';
+   card.innerHTML=`<strong>${title}</strong><p>${body}</p>`;
+   out.replaceChildren(card);
+   return {title,body,target:toi && byTOI(toi)};
+ }
  $('choose').onclick=e=>{
    show('Find a star',`<label for="search">Enter a TOI or TIC number</label><input type="search" id="search" placeholder="e.g. 131 or TIC 235037761" autocomplete="off"><button class="sheet-action" id="surprise">Pick a random star ↝</button><small id="found" role="status"></small><div id="matches"></div>`,e.currentTarget);
    const input=$('search');
    function find(){
+     const out=$('matches'), note=fieldNote(input.value,out);
+     if(note){
+       const summary=document.createElement('span');
+       summary.className='sr';
+       summary.textContent=' · '+note.title+'. '+note.body;
+       $('found').replaceChildren('Observer’s note',summary);
+       if(note.target){
+         const visit=document.createElement('button');
+         visit.className='record';
+         visit.dataset.tic=note.target.tic;
+         visit.textContent='Visit '+note.target.name+' →';
+         out.append(visit);
+       }
+       return;
+     }
      const text=input.value.trim().toUpperCase().replace(/[ -]/g,'').replace(/\.\d+$/,'');
      if(text==='HOME'){
        $('found').textContent='One unofficial constellation';
@@ -297,7 +334,7 @@
      $('found').textContent=!text?'A few to try, from 2,982 targets':!results.length?'No match in this survey. Try a different ID.':results.length+' found'+(results.length>24?' · first 24 shown, type more digits to narrow':'');
      $('matches').innerHTML=results.slice(0,24).map(s=>'<button class="record" data-tic="'+s.tic+'">'+s.name+'<span>'+(s.toi?'TIC '+s.tic:'Select')+' →</span></button>').join('');
    }
-   find();input.oninput=find;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('matches').firstElementChild?.click();}};input.focus({preventScroll:true});
+   find();input.oninput=find;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('matches').querySelector('button')?.click();}};input.focus({preventScroll:true});
  };
  $('evidence').onclick=e=>{
    const s=current;
@@ -340,7 +377,7 @@
    const link=document.createElement('a');link.download='my-night-at-soar.png';link.href=card.toDataURL();link.click();
  }
  const book=window.observingBook={
-   stars, byTOI, journal, gaia, active:false,
+   stars, byTOI, journal, gaia, fieldNote, active:false,
    pick(){ $('choose').click(); }, log(){ $('log').click(); },
    evidence(s){ current=s;$('evidence').click(); },
    record(s){ journal.set(s.tic,s); $('count').textContent=journal.size; },

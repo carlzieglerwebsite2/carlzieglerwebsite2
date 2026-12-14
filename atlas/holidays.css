@@ -1,0 +1,456 @@
+/* One space in the existing header, regardless of the time of year. */
+.helm #holiday-switch { border-radius:50%; width:36px }
+.helm #holiday-switch svg { width:25px; height:26px; transition:filter .35s, opacity .35s }
+.helm #holiday-switch[aria-pressed=false] svg { filter:grayscale(1); opacity:.68 }
+#holiday-switch:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--gold) 13%, transparent) }
+
+/* Only sky objects with a note accept input. Artwork never moves the content. */
+.holiday {
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+  transition:opacity .55s ease, visibility .55s;
+}
+.holiday.unlit { opacity:0; visibility:hidden }
+:is(#flight .welcome, .start .intro) h1:has(.hat) { position:relative }
+.hat {
+  width:.61em;
+  height:auto;
+  left:-.165em;
+  top:-.098em;
+  filter:drop-shadow(0 .024em .023em #050a1d85);
+}
+.rim-trim {
+  width:23%;
+  height:auto;
+  top:2.5%;
+  right:2.5%;
+  filter:drop-shadow(0 3px 4px #030914ab);
+}
+.witch-hat { width:.7em; left:-.21em; top:-.114em }
+.cobweb { width:26%; right:1%; top:0; filter:none }
+html[data-theme=red] :is(.hat,.festoon,.sky-keepsake svg,#holiday-message svg),
+html[data-theme=red] .helm #holiday-switch svg { filter:url(#redlight) }
+/* The eyepiece applies its existing red-light filter to the entire rim. */
+
+#garland {
+  --cord: #79938b;
+  --socket: #ae9165;
+  --metal: #ffd48c;
+  --shine: #fffae7;
+}
+.header-trim {
+  inset: calc(100% - 14px) 0 auto;
+  width: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+#garland .lamp { color: var(--bulb) }
+.header-trim .drape,.header-trim .points { transition:opacity .25s ease, transform .32s ease }
+@keyframes holiday-glimmer {
+  0%, 15%, 100% { opacity: 1 }
+  35% { opacity: .76 }
+  49%, 56% { opacity: 0 }
+  73% { opacity: .95 }
+  87% { opacity: .78 }
+}
+
+/* Tuck the full artwork into the rim when the sky needs the space. */
+.header-trim.tucked, .helm:has(.more[open],#nav.opened,+ #flight:not([data-scene="0"])) .header-trim {
+  --drape:0;
+  --lift:-16px;
+  --points:.8;
+}
+.header-trim .drape { opacity:var(--drape,1); transform:translateY(var(--lift,0)) }
+.header-trim .points { opacity:var(--points,0) }
+html[data-theme=red] #garland {
+  --cord: #882c25;
+  --socket: #ac3930;
+  --metal: #e64639;
+  --shine: #ff6359;
+}
+html[data-theme=red] #garland .lamp { color: #e0291e }
+html[data-theme=red] #garland .glint { animation:none; opacity:.64 }
+@media (max-width:767px), (max-height:539px) {
+  .helm:has(+ #flight.engaged) .header-trim { --drape:0; --points:.8 }
+}
+@media (max-width:420px) {
+  .helm:has(#holiday-switch) .getcv span { display:none }
+  .helm:has(#holiday-switch) .systems { gap:0 }
+  .helm:has(#holiday-switch) .sky-rim { width:95%; gap:2px }
+  .helm:has(#holiday-switch) #hamburger { margin-right:0 }
+  .helm:has(#holiday-switch) .systems button { width:32px }
+}
+@media (max-width:355px) {
+  .helm:has(#holiday-switch) .wordmark { font-size:16px; gap:3px }
+  .helm:has(#holiday-switch) .wordmark svg { width:25px; flex:none }
+  .helm:has(#holiday-switch) .getcv { padding-inline:6px; font-size:12px }
+  .helm:has(#holiday-switch) .systems button { width:30px; min-height:44px }
+  .helm:has(#holiday-switch) #hamburger { width:31px }
+}
+
+/* Only the opening view gets sky artwork. Leave the target and tour clear. */
+.start:has(.seasonal-sky) { position:relative; isolation:isolate }
+.start:has(.seasonal-sky) .split { position:relative; z-index:1 }
+.seasonal-sky { inset:0; overflow:hidden; z-index:1; isolation:isolate }
+.start .seasonal-sky { z-index:auto; isolation:auto }
+.sky-keepsake {
+  display:block;
+  position:absolute;
+  top:var(--sky-y);
+  left:86%;
+  width:var(--sky-size);
+  transform:translate(-50%,-50%);
+}
+.sky-keepsake svg { width:100%; overflow:visible }
+button.sky-keepsake {
+  z-index:4; pointer-events:auto; border-radius:50%; min-height:44px;
+  transition:filter .25s, background .25s;
+}
+button.sky-keepsake:is(:hover,:focus-visible) {
+  filter:drop-shadow(0 0 8px #91eaffbc);
+  background:radial-gradient(ellipse,#8ecbee1f,transparent 70%);
+}
+#flight .seasonal-sky:has(button.sky-keepsake) { z-index:3 }
+.compact .sky-keepsake { left:auto; right:max(6px,1.5%); transform:translateY(-50%) }
+.inset .sky-keepsake { left:50%; right:auto; transform:translate(-50%,-50%) }
+#flight:not([data-scene="0"]) .seasonal-sky, #flight.engaged .seasonal-sky,
+.seasonal-sky.away { visibility:hidden; opacity:0 }
+.holiday:is(.away,.unlit) button { pointer-events:none }
+#holiday-message {
+  width:min(420px,90vw); padding:30px;
+  color:var(--text); background:var(--bg-2); text-align:center;
+  border-radius:22px; border:1px solid var(--line-bright);
+  box-shadow:0 40px 130px #000b;
+}
+#holiday-message::backdrop { background:#02070fd9; backdrop-filter:blur(6px) }
+#holiday-message svg { width:46px; margin:0 auto 16px }
+#holiday-message h2 { font-size:clamp(30px,5vw,40px); margin-top:10px }
+#holiday-message .gold { margin-top:7px }
+
+@media screen {
+/* Keep the standard type contrast. Color lives mainly at the sky's edges. */
+html[data-season=piday]:not([data-theme=red]) {
+  --gold:#ffcf8c; --teal:#9ce5ed; --season-edge:#e7bb73;
+  --sky-wash:radial-gradient(ellipse 50% 41% at 51% 14%,#25788a39,transparent);
+}
+html[data-season=openingday]:not([data-theme=red]) {
+  --bg:#0c172a; --gold:#ffd2a2; --season-edge:#e66559;
+  --sky-wash:radial-gradient(ellipse 57% 40% at 51% 0,#9a232e47,transparent);
+}
+html[data-season=may4]:not([data-theme=red]) {
+  --bg:#12162a; --bg-2:#1e1e32; --gold:#ffd093; --season-edge:#f4aa67;
+  --sky-wash:radial-gradient(ellipse 64% 34% at 85% 89%,#ff994461,transparent 80%),
+    linear-gradient(0deg,#914747ab,#8037533d 22%,transparent 43%);
+}
+html[data-season=solstice]:not([data-theme=red]) {
+  --bg:#0a1329; --bg-2:#121f39; --gold:#ffda93; --teal:#a6d9ff;
+  --sky-wash:radial-gradient(ellipse 84% 29% at 35% 105%,#ffa555a1,transparent 85%),
+    linear-gradient(0deg,#884862ac,#4c459883 16%,#28376944 29%,transparent 54%);
+}
+html[data-season=apollo11]:not([data-theme=red]) {
+  --bg:#091427; --gold:#ffdb9e; --teal:#b2d9fc; --season-edge:#c3d9ff;
+  --sky-wash:radial-gradient(ellipse 53% 48% at 51% 6%,#728ec93d,transparent);
+}
+html[data-season=birthday]:not([data-theme=red]) {
+  --gold:#ffda92; --teal:#abdfec;
+  --sky-wash:radial-gradient(ellipse 42% 38% at 50% 7%,#ee97252b,transparent);
+}
+.anniversary-star { width:.49em; top:-.12em; left:-.1em }
+.birthday .mote { background:#ffdf91; box-shadow:0 0 7px 2px #ffbe4052 }
+.dune-line { position:absolute; inset:auto 0 -1px; width:100%; height:16% }
+/* Keep the pair together near the western edge, away from the central
+   target, gesture hint and dock. The finder chart has its own clear gap. */
+#flight .may4 .sky-keepsake {
+  top:auto; left:auto; right:5%; bottom:calc(var(--dock) + 1.5svh);
+  width:clamp(74px,min(18vw,24svh),250px); transform:none;
+}
+#flight .dune-line { height:calc(var(--dock) + 6svh) }
+#flight .may4.compact .sky-keepsake { right:1%; width:clamp(68px,24vw,118px) }
+@media(max-width:500px) {
+  html[data-season=may4] .dock-hint { left:4%; font-size:12px }
+}
+.start .may4 .dune-line { height:8% }
+html[data-theme=red] .dune-line { display:none }
+html[data-theme=red] button.sky-keepsake:is(:hover,:focus-visible) {
+  background:#86171435; filter:drop-shadow(0 0 8px #c22321);
+}
+
+html[data-season=christmas]:not([data-theme=red]) {
+  --bg:#071a27; --bg-2:#0a2230; --teal:#93dbc2; --gold:#ffd092;
+  --sky-wash:radial-gradient(ellipse 66% 65% at 94% 5%,#19736143,transparent),
+    linear-gradient(15deg,#09293b66,transparent 35%);
+}
+html[data-season=newyear]:not([data-theme=red]) {
+  --bg:#0c122b; --bg-2:#151c37; --gold:#ffdb94; --teal:#accafa;
+  --sky-wash:linear-gradient(168deg,#28266d61,transparent 55%,#1c133553);
+}
+html[data-season=valentine]:not([data-theme=red]) {
+  --bg:#141529; --bg-2:#211c32; --gold:#ffc7a8; --teal:#ffafbf; --season-edge:#eb9eac;
+  --sky-wash:radial-gradient(ellipse at 82% 58%,transparent 25%,#83284d3d 77%,#4c184969),
+    radial-gradient(ellipse at 99% 4%,#e0568047,transparent 50%);
+}
+html[data-season=fools]:not([data-theme=red]) {
+  --bg:#061b26; --bg-2:#08242f; --teal:#99f8d2; --season-edge:#57eabd;
+  --sky-wash:radial-gradient(ellipse at 51% 0,#1cebb522,transparent 52%);
+}
+html[data-season=contact]:not([data-theme=red]) {
+  --bg:#08142a; --bg-2:#0e203c; --gold:#ffbd78; --teal:#8edefe; --season-edge:#81ceff;
+  --sky-wash:linear-gradient(110deg,#11285755,transparent 47%,#337fea26 85%,#c77e211c);
+}
+html[data-season=earth]:not([data-theme=red]) {
+  --bg:#061827; --bg-2:#0b2233; --teal:#92efc9; --season-edge:#7dbfff;
+  --sky-wash:radial-gradient(ellipse 79% 55% at 55% 0,#2768d842,transparent);
+}
+html[data-season=fourth]:not([data-theme=red]) {
+  --bg:#08132b; --bg-2:#10203a; --teal:#a8d7ff; --gold:#ffdaac; --season-edge:#aac9ff;
+  --sky-wash:linear-gradient(180deg,#0f348638,transparent 50%,#51203932);
+}
+html[data-season=thanksgiving]:not([data-theme=red]) {
+  --bg:#151526; --bg-2:#221d2b; --gold:#ffcb82; --teal:#efba98; --season-edge:#e8a15c;
+  --sky-wash:radial-gradient(ellipse at 0 16%,#ab4a1d38,transparent 47%),
+    linear-gradient(14deg,#893b1844,transparent 52%);
+}
+html[data-season=perseids]:not([data-theme=red]) {
+  --bg:#07152a; --teal:#99deff;
+  --sky-wash:linear-gradient(160deg,#174da42e,transparent 50%);
+}
+
+.ao-bezel { inset:0; width:100%; height:100%; overflow:visible }
+#adaptive:has(.ao-bezel) { overflow-clip-margin:16px }
+.seasonal-sky { background:var(--sky-wash,transparent) }
+.scan-blip { transform:translateX(27%) }
+.satellite { transform:translate(36%,6px) }
+.snow,.mote,.foliage,.perseid,.pyro,.aurora { position:absolute }
+.snow,.mote {
+  aspect-ratio:1; border-radius:50%; opacity:.59;
+  background:#dff7ff; box-shadow:0 0 5px #afd8fb99;
+}
+.mote { background:#ffccb4; box-shadow:0 0 8px 2px #ff749775 }
+.snow,.mote,.foliage { top:var(--rest) }
+.foliage { opacity:.65 }
+.foliage svg { width:100% }
+.aurora {
+  bottom:-6%; left:-11%; width:125%; height:39%;
+  background:radial-gradient(ellipse 75% 111% at 39% -35%,transparent 72%,#609fe614 85%,#5cfbb639 95%,transparent 100%),
+    radial-gradient(ellipse 53% 105% at 88% 112%,transparent 64%,#60efe431 71%,#468ff11a 80%,transparent);
+  filter:blur(5px); transform:rotate(-4deg);
+}
+.pyro {
+  --shell:clamp(64px,min(15vw,var(--headroom) * .72),260px);
+  top:calc(var(--nav) + var(--headroom) * (.47 + var(--rise) * .01));
+  width:calc(var(--shell) * var(--size));
+  transform:translate(-50%,-50%); overflow:visible; opacity:.92;
+}
+.fourth .pyro { --shell:clamp(64px,min(19vw,var(--headroom) * .82),290px) }
+.pyro .cinders { opacity:0 }
+.shallow .pyro { display:none }
+.shallow .pyro:nth-child(2),.shallow .pyro:nth-child(6) {
+  display:block; --shell:clamp(55px,14vw,90px);
+  top:calc(var(--nav) + var(--headroom) + 22px);
+}
+.inset.shallow .pyro:nth-child(2),.inset.shallow .pyro:nth-child(6) {
+  top:calc(var(--nav) + var(--headroom) * .5);
+}
+.perseid {
+  top:var(--meteor-top); width:clamp(68px,10vw,190px); height:2px; border-radius:50%;
+  background:linear-gradient(90deg,transparent,#a3cdfc88 65%,#e6ffff);
+  filter:drop-shadow(0 0 3px #8abaff); opacity:.65;
+}
+.perseid::after {
+  content:""; position:absolute; right:0; top:-1px; width:4px; height:4px;
+  border-radius:50%; background:white; box-shadow:0 0 6px 1px #b4e3ff;
+}
+.warp-streak { opacity:0 }
+html[data-theme=red] :is(.snow,.mote,.foliage,.pyro,.aurora,.perseid) { display:none }
+html[data-theme=red] #season-trim { filter:url(#redlight) }
+@media(max-width:600px) {
+  .seasonal-sky :is(.snow,.mote):nth-child(even) { display:none }
+  .compact .pyro { opacity:.8 }
+}
+@media(max-height:600px) {
+  .pyro:nth-child(3),.pyro:nth-child(4) { display:none }
+}
+
+
+/* The haunted observatory */
+html[data-season=halloween]:not([data-theme=red]) {
+  --season-edge:#c890eb;
+  --bg:#0e0919; --bg-2:#180f25; --surface:#221530; --surface-2:#321d46;
+  --gold:#ffae61; --orange:#ff8946; --teal:#cdafe5; --line:#ceb0f537;
+}
+html[data-season=halloween]:not([data-theme=red]) :is(.welcome,.intro) h1 {
+  color:#fff0d5; text-shadow:0 3px 9px #030008, 0 0 30px #ff562047;
+}
+html[data-season=halloween]:not([data-theme=red]) .start {
+  background:radial-gradient(ellipse 62% 85% at 75% 45%,#311436,transparent 88%),#100919;
+}
+.night-veil, .marsh-mist, .gloaming, .corner-web { position:absolute; pointer-events:none }
+.night-veil {
+  inset:0;
+  background:radial-gradient(ellipse at var(--moon-x,52%) 22%,#cd372a42,transparent 33%),
+    radial-gradient(ellipse at 71% 46%,transparent 18%,#19052155 79%,#03010b9e),
+    linear-gradient(165deg,#1c052357,transparent 55%,#43125577);
+}
+.gloaming { bottom:-2px; width:100%; height:38%; left:0 }
+.marsh-mist {
+  width:125%; height:30%; left:-13%; bottom:0;
+  background:radial-gradient(ellipse 51% 22% at 34% 68%,#ce93ec43,transparent),
+    radial-gradient(ellipse 55% 20% at 70% 52%,#ce6ffa40,transparent),
+    radial-gradient(ellipse 28% 35% at 31% 72%,#fa813128,transparent);
+}
+.corner-web { width:clamp(80px,11vw,194px); top:var(--nav); right:0; transform:scaleX(-1) }
+#flight .halloween { --moon-x:85% }
+#flight .halloween:not(.compact) .sky-keepsake { left:84%; width:min(12vw,var(--sky-size)) }
+.start .seasonal-sky:not(.inset) .sky-keepsake { left:49% }
+.compact .corner-web { display:none }
+.compact .gloaming { height:26% }
+.start .gloaming { height:23% }
+.start .compact .gloaming { height:12% }
+html[data-theme=red] :is(.night-veil,.marsh-mist,.gloaming,.corner-web) { display:none }
+@media(max-height:580px) {
+  .corner-web { width:64px }
+  .gloaming { height:23% }
+}
+
+} /* screen */
+
+/* Moving accents are opt-in. The static frame also works in reduced motion. */
+@media(prefers-reduced-motion:no-preference) {
+  #garland .glint { animation:holiday-glimmer var(--period) ease-in-out var(--phase) infinite }
+  .pi-planet { animation:binary-period 18s linear infinite }
+  .year-orbit,.year-unspin { animation:binary-period 25s linear infinite }
+  .year-unspin { animation-direction:reverse }
+  .lap-mark,.afterglow { animation:signal-pulse 3.4s ease-in-out infinite alternate }
+  .eagle { animation:soft-landing 18s ease-in-out infinite }
+  .scan-blip { animation:telemetry-pass 9s linear infinite }
+  .satellite { animation:limb-pass 27s linear infinite }
+  .bezel-orbit { animation:binary-period 46s linear infinite }
+  [data-season=fools] .bezel-orbit { animation-duration:13s }
+  .ao-bezel:not(.in-view) .bezel-orbit { animation-play-state:paused }
+  .snow,.foliage {
+    top:var(--nav);
+    animation:drift-down var(--period) linear var(--phase) infinite;
+  }
+  .foliage svg { animation:tumble 9s ease-in-out var(--phase) alternate infinite }
+  .mote { animation:rose-light var(--period) ease-in-out var(--phase) alternate infinite }
+  .aurora { animation:ribbon 19s ease-in-out alternate infinite }
+  .perseid { animation:shooting-star 16s linear var(--delay) infinite }
+  .pyro .burst { animation:starburst 10s ease-out var(--delay) infinite }
+  .pyro .cinders { animation:emberfall 10s ease-in var(--delay) infinite }
+  .fourth .burst { animation-name:willow }
+  .fools:not(.compact,.shallow) button.sky-keepsake { animation:double-take 22s ease-in-out infinite }
+  .contact:not(.compact,.shallow) button.sky-keepsake { animation:warp-jump 24s ease-in-out infinite }
+  .contact:not(.compact,.shallow) .warp-streak { animation:warp-light 24s ease-in-out infinite }
+  button.sky-keepsake:is(:hover,:focus-visible),button.sky-keepsake:is(:hover,:focus-visible) * { animation-play-state:paused }
+  button.sky-keepsake:focus-visible { animation:none!important }
+  button.sky-keepsake:focus-visible .warp-streak { opacity:0; animation:none }
+  .hovercraft,.hitchhiker { animation:hovercraft 4s ease-in-out infinite alternate }
+  .hitchhiker { animation-duration:2.2s; animation-direction:alternate-reverse }
+  .saucer-beam,.exhaust { animation:signal-pulse 2.9s ease-in-out infinite alternate }
+  .binary-orbit,.binary-counter { animation:binary-period 19s linear infinite }
+  .binary-counter { animation-direction:reverse }
+  .continents { animation:spin-world 32s linear infinite }
+  .marsh-mist { animation:swamp 13s ease-in-out infinite alternate }
+  .night-flock { animation:flock 14s ease-in-out infinite }
+  .watchers { animation:watching 12s ease-in-out infinite }
+  .crawler { animation:descend 14s ease-in-out infinite }
+  .window-light { animation:window-light 9s ease-in-out infinite }
+
+  /* The header and the sky share the same pause states. The bezel is
+     independently visible only after scrolling down to the instrument. */
+  :is(.observing,html:has(.helm .more[open],#nav.opened,#drawer[open],#toolbox[open],#holiday-message[open],#flight.engaged,#flight.motion-held,#flight:not([data-scene="0"]))) .holiday *,
+  .holiday:is(.unlit,.away,.scrolled,.tucked) *,
+  #flight.suspended .seasonal-sky *, .helm:has(+ #flight.suspended) .header-trim * {
+    animation-play-state:paused!important;
+  }
+  html[data-theme=red] .holiday * { animation:none!important }
+}
+@keyframes soft-landing {
+  0% { transform:translateY(-17px); opacity:0 }
+  9%,85% { opacity:1 }
+  86%,100% { transform:translateY(33px) }
+  98%,100% { opacity:0 }
+}
+@keyframes telemetry-pass { from { transform:translateX(-2%) } to { transform:translateX(104%) } }
+@keyframes limb-pass {
+  0% { transform:translate(-1%,1px) }
+  25% { transform:translate(25%,5px) }
+  50% { transform:translate(50%,6.5px) }
+  75% { transform:translate(75%,5px) }
+  100% { transform:translate(101%,1px) }
+}
+@keyframes drift-down {
+  0%,100% { opacity:0 }
+  11%,80% { opacity:.7 }
+  32% { transform:translate(var(--drift),30svh) }
+  64% { transform:translate(0,57svh) }
+  100% { transform:translate(var(--drift),90svh) }
+}
+@keyframes tumble { from { transform:rotate(-45deg) } to { transform:rotate(195deg) } }
+@keyframes rose-light {
+  0% { opacity:.18 }
+  63% { opacity:.82 }
+  100% { opacity:.42; transform:translate(var(--drift),-48px) }
+}
+@keyframes ribbon { to { transform:translate(5%,-6%) rotate(3deg) scaleY(1.16) } }
+@keyframes shooting-star {
+  0% { transform:translateX(-70%) scaleX(.2); opacity:0 }
+  1.1% { opacity:1 }
+  2.6% { transform:translateX(70%); opacity:.84 }
+  4.3%,100% { transform:translateX(190%) scaleX(.45); opacity:0 }
+}
+@keyframes hovercraft { to { transform:translateY(8px) } }
+@keyframes signal-pulse { to { opacity:.42 } }
+@keyframes spin-world { to { transform:translateX(-180px) } }
+@keyframes binary-period { to { transform:rotate(360deg) } }
+@keyframes double-take {
+  0%,48%,100% { translate:0 0 }
+  59%,65% { translate:-9vw -6px }
+  70%,74% { translate:1vw 0 }
+  78% { translate:62vw -16px }
+  78.01% { translate:-100vw 0 }
+}
+@keyframes warp-jump {
+  0%,72%,100% { translate:0 0 }
+  74% { translate:55vw -15vw }
+  74.01% { translate:-100vw 0 }
+}
+@keyframes warp-light {
+  0%,69%,74%,100% { opacity:0 }
+  71.7%,72.6% { opacity:.9 }
+}
+@keyframes starburst {
+  0% { transform:scale(.06); opacity:0 }
+  2% { opacity:1 }
+  14% { transform:scale(.92); opacity:1 }
+  32%,100% { transform:translateY(10px) scale(1.06); opacity:0 }
+}
+@keyframes willow {
+  0% { transform:scale(.06); opacity:0 }
+  3% { opacity:1 }
+  15% { transform:scale(1,.85); opacity:.93 }
+  37%,100% { transform:translateY(19px) scale(1.06,1.14); opacity:0 }
+}
+@keyframes emberfall {
+  0%,11% { opacity:0 }
+  18% { opacity:1 }
+  37%,100% { transform:translateY(42px) scale(1.23); opacity:0 }
+}
+
+@keyframes swamp { to { transform:translate(9%,-7%) scaleY(1.12) } }
+@keyframes flock {
+  0%,32%,100% { transform:translate(0,0) }
+  54% { transform:translate(21px,-13px) }
+  83% { transform:translate(-14px,4px) }
+}
+@keyframes watching {
+  0%,18%,30%,33%,38%,100% { opacity:.06 }
+  26%,29%,34%,48%,77% { opacity:1 }
+}
+@keyframes descend { 0%,21%,100% { transform:translateY(-64px) } 45%,74% { transform:translateY(10px) } }
+@keyframes window-light { 16%,23%,70%,76% { opacity:.17 } 0%,20%,31%,74%,100% { opacity:1 } }
+
+@media print {
+  .holiday,#holiday-switch,#holiday-message { display:none!important }
+}

@@ -2,9 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<!-- GAIA_ARXIV_URL: Paste the full https://arxiv.org/abs/... address between
-     the empty quotes after content. All three links appear when this field is set. -->
-<meta name="gaia-arxiv" content="">
+<!-- GAIA_ARXIV_URL controls the Gaia tour, research and publication links. -->
+<meta name="gaia-arxiv" content="https://arxiv.org/abs/2612.17811">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carl Ziegler | Exoplanet Astronomer &amp; Observatory Director</title>
 <meta name="author" content="Carl Ziegler">
@@ -23,8 +22,11 @@
 <link rel="stylesheet" href="atlas/home.css">
 <link rel="stylesheet" href="atlas/flight.css">
 <link rel="stylesheet" href="atlas/optics-ui.css">
+<link rel="stylesheet" href="atlas/holidays.css">
 <script>document.documentElement.classList.add("preflight","coldopen")</script>
 <script defer src="atlas/common.js"></script>
+<script defer src="atlas/holiday-art.js"></script>
+<script defer src="atlas/holidays.js"></script>
 <script defer src="atlas/survey.js"></script>
 <script defer src="atlas/observe.js"></script>
 <script defer src="atlas/home.js"></script>
@@ -196,7 +198,7 @@
    <input id="magnitude" type="range" min="0" max="5" value="3" step="0.1">
    <div class="read">50% recovery radius <strong id="distance"></strong></div>
    <div class="outcome" id="gaiaState" role="status"></div>
-   <small>Model for G ≈ 6 to 16. Detections vary.</small><a data-gaia hidden>Read on arXiv ↗</a>
+   <small>Model for G ≈ 6 to 16. Detections vary.</small><a data-gaia href="https://arxiv.org/abs/2612.17811">Read on arXiv ↗</a>
   </section>
   <section id="roboStop" hidden>
    <h2>Give a star its shape back</h2>
@@ -360,7 +362,7 @@
 <p>We started with <strong>4,300 companions</strong> we knew were there from high-resolution imaging. Then we asked which ones Gaia DR4 lists as separate sources. The sample spans Robo-AO Kepler, SOAR TESS and nearby binaries observed with SOAR.</p>
 <p>Gaia now separates pairs two to three times closer together than in DR2. But below 0.15 arcseconds, just <strong>12 of 983</strong> SOAR companions made it into the main catalog.</p>
 <p>The fainter the companion, the wider the gap Gaia needs to distinguish the two stars.</p>
-<div class="links"><a href="#gaia-paper">Full citation ↓</a><button class="station-return" data-stop="2">Explore in 3D ↑</button><a data-gaia hidden>Read on arXiv ↗</a></div></div>
+<div class="links"><a href="#gaia-paper">Full citation ↓</a><button class="station-return" data-stop="2">Explore in 3D ↑</button><a data-gaia href="https://arxiv.org/abs/2612.17811">Read on arXiv ↗</a></div></div>
 <figure class="gaia-figure">
 <figcaption>Separation at 50% recovery</figcaption>
 <svg viewBox="0 0 400 234" role="img" aria-label="Our fitted separation rises from 0.184 arcseconds at equal brightness to 0.64 arcseconds at five magnitudes of contrast.">
@@ -387,7 +389,7 @@
 <div class="publications">
 <div class="publication" id="gaia-paper"><span class="publication-year">2026</span>
    <span><span class="publication-title">An Imaging Benchmark for Gaia DR4 Recovery of Close Stellar Companions</span><span class="publication-journal">Submitted to The Astrophysical Journal Letters · Ziegler, Baranec, Salama, Briceño &amp; Riddle</span></span>
-<a data-gaia hidden aria-label="Gaia DR4 Letter on arXiv">arXiv ↗</a></div>
+<a data-gaia href="https://arxiv.org/abs/2612.17811" aria-label="Gaia DR4 Letter on arXiv">arXiv ↗</a></div>
   <a class="publication" href="https://arxiv.org/abs/2608.26250" rel="noopener" target="_blank">
 <span class="publication-year">2026</span>
 <span><span class="publication-title">SOAR TESS Survey III: Mapping the Stellar Companion Deficit around TESS Planet Candidates</span><span class="publication-journal">Accepted for publication in The Astronomical Journal · <span class="publication-student">undergraduate coauthor</span></span></span>
@@ -621,7 +623,27 @@
  </div>
 </section>
 </main>
-<footer class="end"><div class="rim"><span>© Carl Ziegler</span><a href="CV_condensed.pdf">One-page CV ↗</a><a href="carlziegler_CV.pdf">Academic CV ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<footer class="end">
+ <div class="rim">
+  <div class="night-log">
+   <div id="sfa-sky" title="Live solar altitude and lunar phase estimate for SFA Observatory, Nacogdoches, TX" hidden>
+    <div class="night-site">SFA Observatory <span id="sfa-sun"></span></div>
+    <div class="night-phase">
+     <svg viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true">
+      <circle r="10" fill="var(--surface-2)" stroke="currentColor" stroke-width=".9"/>
+      <path id="moon-light" fill="currentColor"/>
+     </svg>
+     <span id="sfa-moon"></span>
+    </div>
+   </div>
+   <p id="sign-off">Clear skies, Carl</p>
+  </div>
+  <span>© Carl Ziegler</span>
+  <a href="CV_condensed.pdf">One-page CV ↗</a>
+  <a href="carlziegler_CV.pdf">Academic CV ↗</a>
+  <a href="#top">Back to top ↑</a>
+ </div>
+</footer>
 <div class="scope" id="scope" role="dialog" aria-modal="true" aria-labelledby="scope-title" hidden>
  <canvas class="scope-sky" id="scope-sky" aria-hidden="true"></canvas>
  <div class="reticle" id="reticle" hidden aria-hidden="true"><i></i></div>
@@ -662,6 +684,7 @@
   <div class="t-ask" id="t-ask">
    <p>What will SOAR resolve at <strong id="t-ask-name">TOI-131</strong>?</p>
    <div class="choice"><button id="t-one"><i></i>One star <kbd>1</kbd></button><button id="t-two"><i></i><i></i>Two or more <kbd>2</kbd></button></div>
+   <small id="observer-aside" hidden></small>
   </div>
   <div class="t-verdict" id="t-verdict" hidden aria-live="polite">
    <p class="t-call" id="t-call"></p>

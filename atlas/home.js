@@ -109,3 +109,40 @@ const GAIA_ARXIV_URL = document.querySelector('meta[name="gaia-arxiv"]').content
    if(index>=0)pages[index].scrollIntoView({block:'start'});
  });
 })();
+
+// The observing toolkit is deferred after home.js. Wait for all page scripts.
+document.addEventListener('DOMContentLoaded', () => {
+  const lines = ['Clear skies, Carl', 'Still looking for a second star',
+    'Double-checking the travel limits', 'Probably squinting at a light curve'];
+  const signOff = document.getElementById('sign-off');
+  if (signOff) signOff.textContent = lines[Math.floor(Math.random()*lines.length)];
+  const A = window.Astro;
+  if (!A?.moonPhase) return;
+  const sky = document.getElementById('sfa-sky');
+  const light = document.getElementById('moon-light');
+  const sun = document.getElementById('sfa-sun');
+  const moon = document.getElementById('sfa-moon');
+  let timer;
+  function refresh() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const now = new Date();
+    const {fraction,waxing,name} = A.moonPhase(now);
+    const status = A.skyStatus(now,A.SITES.sfa);
+    const label = name + ' · ' + Math.round(fraction*100) + '%';
+    if (moon.textContent !== label) {
+      // The projected terminator is an ellipse. Reverse its sweep at half Moon.
+      const radius = (10*Math.abs(2*fraction-1)).toFixed(3);
+      light.setAttribute('d',`M0-10A10 10 0 0 1 0 10A${radius} 10 0 0 ${fraction>.5?1:0} 0-10Z`);
+      light.setAttribute('transform',waxing ? 'scale(1 1)' : 'scale(-1 1)');
+      moon.textContent = label;
+    }
+    if (sun.textContent !== status) sun.textContent = status;
+    sky.hidden = false;
+    timer = setTimeout(refresh,60000-now.getTime()%60000);
+  }
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('pagehide',()=>clearTimeout(timer));
+  refresh();
+}, {once:true});
